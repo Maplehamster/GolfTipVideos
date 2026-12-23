@@ -43,8 +43,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .strip button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:15px;font-weight:500;white-space:nowrap}
 .strip button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 
-#stack .strip:not(:nth-last-child(1 of .strip)) button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d5c35}
-#stack .strip{padding-block:3px}#stack .strip button{min-height:40px}
+/* Earlier layers: the same boxes, smaller */
+.mini{padding-block:4px}
+#stack .mini button{display:flex;align-items:center;width:152px;height:54px;padding:0 12px;border:0;border-radius:12px;background:var(--box);font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em;text-align:left;white-space:normal;text-wrap:balance}
+@media(max-width:759px){#stack .fit button{flex:1 1 0;width:auto;padding:0 10px;font-size:13.5px;line-height:1.15}}
+#stack .mini button[data-n=wrong]{background:var(--mint)}
+#stack .mini button[data-n=club]{background:var(--sand)}
+#stack .mini button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--green)}
 @media(min-width:760px){.strip{flex-wrap:wrap;overflow:visible}}
 
 .ask{font-size:clamp(27px,6.4vw,38px);margin:22px 0 16px}
@@ -53,7 +58,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .boxes b{display:block;text-wrap:balance;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
 .boxes small{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:var(--soft)}
 .boxes svg{width:20px;height:20px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media(hover:hover){.boxes button:hover{background:var(--mint)}.strip button:hover{border-color:var(--green)}.card:hover strong{text-decoration:underline}}
+@media(hover:hover){.boxes button:hover{background:var(--mint)}#lens button:hover{border-color:var(--green)}#stack .mini button:hover{background:var(--mint)}.card:hover strong{text-decoration:underline}}
 .link{min-height:48px;margin-top:10px;padding:0;border:0;background:none;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .note{margin:12px 0 0;font-size:15px;color:var(--soft)}
 
@@ -92,10 +97,10 @@ dialog::backdrop{background:#17211bcc}
 @media(min-width:760px){.help p{flex:none;margin-right:6px}#next{grid-template-columns:repeat(3,1fr)}}
 
 /* Chosen boxes shrink into the strip above; the next set grows in */
-::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
-::view-transition-old(.o),::view-transition-new(.o){height:100%;width:100%;object-fit:none;object-position:left center;overflow:clip;border-radius:18px}
-::view-transition-new(.o):only-child{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-old(.o),::view-transition-new(.o){height:100%;width:100%}
+::view-transition-new(.o):only-child{animation:rise .5s cubic-bezier(.2,.8,.2,1) .08s both}
 @keyframes rise{from{opacity:0;transform:translateY(46px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
@@ -197,7 +202,7 @@ const of=n=>V.filter(v=>v.P.some(p=>n.tags.has(p)));
 const dur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const card=v=>`<li><button type="button" class="card" data-id="${v.id}"><span class="pic"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${dur(v.s)}</b></span><span class="txt"><strong>${esc(v.t)}</strong><small>${esc(v.c)}${v.k?'<br>'+esc(v.k):''}</small></span></button></li>`;
 const vt=n=>`style="view-transition-name:n-${n.id};view-transition-class:o"`;
-const strip=(kids,on)=>`<div class="strip" role="group">${kids.map(n=>`<button type="button" data-n="${n.id}" aria-pressed="${n===on}" ${vt(n)}>${esc(n.t)}</button>`).join('')}</div>`;
+const strip=(kids,on)=>`<div class="strip mini${kids.length<4?' fit':''}" role="group">${kids.map(n=>`<button type="button" data-n="${n.id}" aria-pressed="${n===on}" ${vt(n)}>${esc(n.t)}</button>`).join('')}</div>`;
 const count=n=>{const c=of(n).length;return c+(c===1?' video':' videos')};
 const box=n=>`<button type="button" data-n="${n.id}" ${vt(n)}><span><b>${esc(n.t)}</b><small>${esc(n.s||count(n))}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
 const pool=()=>cur?of(cur):V.filter(v=>hit(v,words()));
