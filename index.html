@@ -42,19 +42,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .strip::-webkit-scrollbar{display:none}
 .strip button{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:none;font-size:15px;font-weight:600;white-space:nowrap}
 
-/* Earlier layers: the same boxes, smaller */
-.mini{gap:10px}
-#stack .mini button{display:flex;align-items:center;width:154px;height:54px;padding:0 11px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.12;letter-spacing:-.01em;text-align:left;white-space:normal;text-wrap:balance}
-@media(max-width:759px){#stack .fit button{flex:1 1 0;width:auto;padding:0 10px;font-size:14px;line-height:1.1}}
-#stack .mini button[aria-pressed=true]{background:var(--gold);box-shadow:3px 3px 0 var(--ink)}
-#stack .mini button[data-n=wrong]{background:var(--gold)}
-#stack .mini button[data-n=club]{background:var(--ink);color:var(--bg)}
-#stack .mini button[data-n=club][aria-pressed=true]{box-shadow:3px 3px 0 var(--gold)}
-#stack .mini button[data-n=wrong][aria-pressed=false],#stack .mini button[data-n=club][aria-pressed=false]{opacity:.75}
 @media(min-width:760px){.strip{flex-wrap:wrap;overflow:visible}}
 
-#back{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:9px;min-height:48px;margin:18px 0 0;padding:0 20px 0 15px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--gold);box-shadow:4px 4px 0 var(--gold);font-weight:700;view-transition-name:back}
+#back{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:9px;min-height:48px;margin:10px 0 0;padding:0 20px 0 15px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--gold);box-shadow:4px 4px 0 var(--gold);font-weight:700}
 #back svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.where{margin:24px 0 0;font-weight:600;color:var(--soft)}
+.where+.ask{margin-top:4px}
 .ask{font-size:clamp(27px,6.4vw,38px);margin:22px 0 16px}
 .boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 20px}
 .boxes button{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:12px;height:88px;margin-right:5px;padding:0 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink);text-align:left}
@@ -107,12 +100,13 @@ dialog::backdrop{background:#1a2e23dd}
 .under h2{font-size:22px;margin-bottom:14px}
 @media(min-width:760px){.help p{flex:none;margin-right:6px}#next{grid-template-columns:repeat(3,1fr)}}
 
-/* Chosen boxes shrink into the strip above; the next set grows in */
-::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
-::view-transition-old(.o),::view-transition-new(.o){height:100%;width:100%}
-::view-transition-new(.o):only-child{animation:rise .5s cubic-bezier(.2,.8,.2,1) .08s both}
-@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.96)}}
+/* Each screen slides in; Back slides the other way */
+main{view-transition-name:page}
+::view-transition-group(*){animation-duration:.3s}
+::view-transition-old(page){animation:out .22s ease-in both}
+::view-transition-new(page){animation:in .32s cubic-bezier(.2,.8,.2,1) .06s both}
+@keyframes out{to{opacity:0;transform:translateX(calc(var(--d,1)*-60px))}}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,1)*60px))}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
@@ -127,10 +121,10 @@ dialog::backdrop{background:#1a2e23dd}
 </div>
 <input id="q" type="search" placeholder="Or search, like “three putts”" aria-label="Search lessons" autocomplete="off">
 </section>
-<div id="stack"></div>
 <button id="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back</button>
 <div id="step"></div>
 <section id="results" hidden>
+<p class="where" id="where"></p>
 <h2 class="ask" id="head" aria-live="polite"></h2>
 <div id="lens" class="strip" role="group" aria-label="Video length"></div>
 <ul id="list"></ul>
@@ -224,28 +218,23 @@ const fits=(v,l)=>v.s>l[2]&&v.s<=l[3];
 const of=n=>V.filter(v=>v.P.some(p=>n.tags.has(p)));
 const dur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const card=v=>`<li><button type="button" class="card" data-id="${v.id}"><span class="pic"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${dur(v.s)}</b></span><span class="txt"><strong>${esc(v.t)}</strong><small>${esc(v.c)}${v.k?'<br>'+esc(v.k):''}</small></span></button></li>`;
-const vt=n=>`style="view-transition-name:n-${n.id};view-transition-class:o"`;
-const strip=(kids,on)=>`<div class="strip mini${kids.length<4?' fit':''}" role="group">${kids.map(n=>`<button type="button" data-n="${n.id}" aria-pressed="${n===on}" ${vt(n)}>${esc(n.t)}</button>`).join('')}</div>`;
 const count=n=>{const c=of(n).length;return c+(c===1?' video':' videos')};
-const box=n=>`<button type="button" data-n="${n.id}" ${vt(n)}><span><b>${esc(n.t)}</b><small>${esc(n.s||count(n))}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+const box=n=>`<button type="button" data-n="${n.id}"><span><b>${esc(n.t)}</b><small>${esc(n.s||count(n))}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
 const pool=()=>cur?of(cur):V.filter(v=>hit(v,words()));
 const draw=()=>{
- const path=[];for(let n=cur;n;n=n.up)path.unshift(n);
  const leaf=cur&&(!cur.kids||all),search=!cur&&words().length>0;
  $('home').hidden=!!cur;$('doors').hidden=search;
- $('doors').querySelectorAll('button').forEach(b=>{b.style.viewTransitionName=cur?'none':'n-'+b.dataset.n;b.style.viewTransitionClass='o'});
- let h=path.map(n=>strip(n.up?n.up.kids:ROOTS,n)).join('');
- if(cur&&cur.kids&&all)h+=strip(cur.kids,null);
- const s=cur&&cur.kids&&!all?`<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}${KEY?'<button type="button" class="add" data-sug="1"><span><b>Something else?</b><small>Suggest one for us to add</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`:'';
- $('stack').innerHTML=h;$('step').innerHTML=s;$('back').hidden=!cur;
- $('stack').querySelectorAll('.strip').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');if(b)s.scrollLeft=b.offsetLeft-s.offsetLeft-(s.clientWidth-b.offsetWidth)/2});
+ const s=cur&&cur.kids&&!all?`${cur.up?`<p class="where">${esc(cur.t)}</p>`:''}<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}${KEY?'<button type="button" class="add" data-sug="1"><span><b>Something else?</b><small>Suggest one for us to add</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`:'';
+ $('step').innerHTML=s;$('back').hidden=!cur;
  $('results').hidden=!(leaf||search);if(leaf||search)list()};
 const list=()=>{const B=pool(),R=B.filter(v=>fits(v,L.find(l=>l[0]===ln))).sort((a,b)=>a.s-b.s);
+ $('where').hidden=!(cur&&cur.up&&cur.up.up);$('where').textContent=cur&&cur.up?cur.up.t:'';
  $('head').textContent=cur?cur.t:R.length+(R.length===1?' video':' videos');
  $('lens').innerHTML=L.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="${l[0]===ln}">${l[1]}<span>${B.filter(v=>fits(v,l)).length}</span></button>`).join('');
  $('list').innerHTML=R.slice(0,shown).map(card).join('');
  $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;$('any').hidden=!ln;$('miss').hidden=!KEY};
-const move=f=>{const go=()=>{f();draw();scrollTo(0,0)};
+const deep=()=>{let d=all?1:0;for(let n=cur;n;n=n.up)d++;return d};
+const move=f=>{const was=deep();const go=()=>{f();document.documentElement.style.setProperty('--d',deep()<was?-1:1);draw();scrollTo(0,0)};
  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{})}else go()};
 const to=(n,a)=>move(()=>{cur=n;all=!!a;ln='';shown=18;$('q').value='';history.pushState(null,'',url())});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
