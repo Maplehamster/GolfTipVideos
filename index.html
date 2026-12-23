@@ -8,88 +8,97 @@
 <meta property="og:description" content="Tell us what’s going wrong and watch a golf coach fix it.">
 <meta property="og:url" content="https://www.golftipvideos.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f5eddd">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700..900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#17211b;--soft:#5c6961;--line:#e1e7e2;--box:#f3f7f4;--green:#137a47;--mint:#e2f3e8;--sand:#fcf1d6}
+:root{color-scheme:light;--bg:#f5eddd;--ink:#264232;--soft:#52695b;--gold:#ddb55f;--serif:Fraunces,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{margin:0;font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid #7cc79d;outline-offset:2px}
+:focus-visible{outline:3px solid #b5762a;outline-offset:2px}
 .in{max-width:1080px;margin:auto;padding-inline:max(18px,4vw)}
 
-.logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 2px;padding:0;border:0;background:none;font-weight:700;letter-spacing:-.01em}
-.logo svg{width:22px;height:22px}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:14px 0 10px;padding:0 18px 0 15px;border:0;border-radius:22px;background:var(--ink);color:var(--gold);box-shadow:3px 3px 0 var(--gold);font-size:16px;font-weight:700}
+.logo svg{width:19px;height:19px}
 
-#home h1{font-size:clamp(34px,8vw,54px);margin:22px 0 22px;max-width:14ch}
-.doors{display:grid;gap:14px}
-.doors button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;height:190px;padding:20px;border:0;border-radius:22px;text-align:left;overflow:hidden}
-.doors button:nth-child(1){background:var(--mint)}
-.doors button:nth-child(2){background:var(--sand)}
-.doors svg{position:absolute;right:0;top:0;height:100%;width:auto}
-.doors b{position:relative;font-size:25px;line-height:1.12;letter-spacing:-.02em;max-width:9ch}
-@media(min-width:760px){.doors{grid-template-columns:1fr 1fr}.doors button{height:270px;padding:28px}.doors b{font-size:32px}}
-#q{width:100%;height:54px;margin:18px 0 0;padding:0 20px;border:1.5px solid var(--line);border-radius:27px;background:#fff;-webkit-appearance:none;appearance:none}
-#q::placeholder{color:#6d7971}
+#home h1{font-size:clamp(34px,8vw,54px);margin:26px 0 24px;max-width:18ch}
+.doors{display:grid;gap:20px}
+.doors button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:168px;margin-right:6px;padding:20px;border:3px solid var(--ink);border-radius:14px;text-align:left;box-shadow:6px 6px 0 var(--ink);background:var(--gold);color:var(--ink)}
+.doors button:nth-child(2){background:var(--ink);color:var(--bg);box-shadow:6px 6px 0 var(--gold)}
+.doors i{padding:4px 11px;border:2px solid currentColor;border-radius:15px;font-size:13px;font-style:normal;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.doors button:nth-child(2) i{color:var(--gold)}
+.doors b{font:800 28px/1.12 var(--serif);letter-spacing:-.015em;max-width:9.5ch}
+@media(min-width:700px){.doors{grid-template-columns:1fr 1fr;gap:26px}.doors button{height:236px;padding:32px}.doors b{font-size:38px}}
+#q{width:calc(100% - 6px);height:58px;margin:26px 0 0;padding:0 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink);-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#66776c}
 
 .strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px max(18px,4vw);margin-inline:calc(-1*max(18px,4vw))}
 .strip::-webkit-scrollbar{display:none}
-.strip button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:15px;font-weight:500;white-space:nowrap}
-.strip button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.strip button{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:none;font-size:15px;font-weight:600;white-space:nowrap}
 
 /* Earlier layers: the same boxes, smaller */
-.mini{padding-block:4px}
-#stack .mini button{display:flex;align-items:center;width:152px;height:54px;padding:0 12px;border:0;border-radius:12px;background:var(--box);font-size:14px;font-weight:600;line-height:1.2;letter-spacing:-.01em;text-align:left;white-space:normal;text-wrap:balance}
-@media(max-width:759px){#stack .fit button{flex:1 1 0;width:auto;padding:0 10px;font-size:13.5px;line-height:1.15}}
-#stack .mini button[data-n=wrong]{background:var(--mint)}
-#stack .mini button[data-n=club]{background:var(--sand)}
-#stack .mini button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--green)}
+.mini{gap:10px}
+#stack .mini button{display:flex;align-items:center;width:154px;height:54px;padding:0 11px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.12;letter-spacing:-.01em;text-align:left;white-space:normal;text-wrap:balance}
+@media(max-width:759px){#stack .fit button{flex:1 1 0;width:auto;padding:0 10px;font-size:14px;line-height:1.1}}
+#stack .mini button[aria-pressed=true]{background:var(--gold);box-shadow:3px 3px 0 var(--ink)}
+#stack .mini button[data-n=wrong]{background:var(--gold)}
+#stack .mini button[data-n=club]{background:var(--ink);color:var(--bg)}
+#stack .mini button[data-n=club][aria-pressed=true]{box-shadow:3px 3px 0 var(--gold)}
+#stack .mini button[data-n=wrong][aria-pressed=false],#stack .mini button[data-n=club][aria-pressed=false]{opacity:.75}
 @media(min-width:760px){.strip{flex-wrap:wrap;overflow:visible}}
 
 .ask{font-size:clamp(27px,6.4vw,38px);margin:22px 0 16px}
-.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
-.boxes button{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:12px;height:86px;padding:0 18px;border:0;border-radius:18px;background:var(--box);text-align:left}
-.boxes b{display:block;text-wrap:balance;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 20px}
+.boxes button{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:12px;height:88px;margin-right:5px;padding:0 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink);text-align:left}
+.boxes b{display:block;text-wrap:balance;font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.12}
 .boxes small{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:var(--soft)}
-.boxes svg{width:20px;height:20px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media(hover:hover){.boxes button:hover{background:var(--mint)}#lens button:hover{border-color:var(--green)}#stack .mini button:hover{background:var(--mint)}.card:hover strong{text-decoration:underline}}
-.link{min-height:48px;margin-top:10px;padding:0;border:0;background:none;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.boxes svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.boxes button:hover,.doors button:hover{transform:translate(-1px,-1px)}.card:hover strong{text-decoration:underline}}
+.boxes .add{background:none;border-style:dashed;box-shadow:none}
+#sug{width:min(520px,100vw)}
+#sug form{padding:4px 18px 24px}
+#sug label{display:block;font:800 27px/1.1 var(--serif)}
+#sug p{margin:6px 0 14px;font-size:15px;color:var(--soft)}
+#sug textarea{width:100%;height:112px;padding:14px 16px;border:3px solid var(--ink);border-radius:12px;background:#fff;font:inherit;color:inherit;resize:vertical}
+#sug .go{margin-top:12px}#sug .trap{position:absolute;left:-9999px}
+@media(max-width:759px){#sug{height:auto;margin:0;width:100vw;border-radius:0 0 22px 22px}}
+.link{min-height:48px;margin-top:14px;padding:0;border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .note{margin:12px 0 0;font-size:15px;color:var(--soft)}
 
 #lens{margin-bottom:18px}
-#lens button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+#lens button[aria-pressed=true]{background:var(--ink);color:var(--gold)}
 #lens span{opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
 #list,#next{display:grid;gap:18px;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .card{display:grid;grid-template-columns:42% 1fr;gap:14px;width:100%;padding:0;border:0;background:none;text-align:left}
-.pic{position:relative;display:block;align-self:start;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--mint)}
+.pic{position:relative;display:block;align-self:start;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--gold)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic b{position:absolute;right:6px;bottom:6px;padding:1px 7px;border-radius:6px;background:#000c;color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .txt strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .txt small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--soft)}
 @media(min-width:760px){#list .card,#next .card{grid-template-columns:1fr;gap:10px}}
-.go{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--green);color:#fff;font-weight:600}
-.go.alt{background:var(--box);color:var(--ink)}
+.go{min-height:48px;padding:0 22px;border:2.5px solid var(--ink);border-radius:24px;background:var(--ink);color:var(--gold);font-weight:700}
+.go.alt{background:none;color:var(--ink)}
 #more{display:block;margin:26px auto 0}
 main{padding-bottom:56px;min-height:78vh}
-footer{border-top:1px solid var(--line);padding-block:22px 34px;font-size:14px;color:var(--soft)}
+footer{border-top:2px solid var(--ink);padding-block:22px 34px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 8px;max-width:78ch}footer a{color:inherit}
 
-dialog{border:0;padding:0;width:min(960px,100vw);max-width:100vw;max-height:100dvh;background:#fff;color:var(--ink);overflow:auto}
+dialog{border:0;padding:0;width:min(960px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto}
 @media(min-width:760px){dialog{border-radius:20px;max-height:94dvh}}
 @media(max-width:759px){dialog{margin:0;height:100dvh}}
-dialog::backdrop{background:#17211bcc}
+dialog::backdrop{background:#1a2e23dd}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 18px;font-weight:600}
-.dhead button{min-height:44px;padding:0 14px;border:0;background:none;font-weight:600;color:var(--green)}
+.dhead button{min-height:44px;padding:0 14px;border:0;background:none;font-weight:700;color:var(--ink)}
 #stage{aspect-ratio:16/9;background:#000}
 #stage iframe{display:block;width:100%;height:100%;border:0}
-#end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;background:var(--mint)}
-#end p{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+#end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;background:var(--gold)}
+#end p{margin:0;font:800 23px/1.1 var(--serif)}
 .under{padding:18px 18px 28px}
 .help{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px}
 .help p{flex:1 0 100%;margin:0;font-weight:600}
@@ -106,13 +115,13 @@ dialog::backdrop{background:#17211bcc}
 </style>
 </head>
 <body>
-<header class="in"><button class="logo" id="logo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V3l11 4.500L8 12" fill="#137a47" stroke="#137a47" stroke-width="2" stroke-linejoin="round"/><path d="M3 21h13" stroke="#17211b" stroke-width="2" stroke-linecap="round"/></svg>Golf tip videos</button></header>
+<header class="in"><button class="logo" id="logo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V3l11 4.500L8 12" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 21h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Golf tip videos</button></header>
 <main class="in">
 <section id="home">
 <h1>Find the golf lesson you need</h1>
 <div class="doors" id="doors">
-<button type="button" data-n="wrong"><svg viewBox="0 0 190 190" aria-hidden="true"><path d="M190 190V122c-46-6-88 8-118 68z" fill="#bfe3cc"/><path d="M118 126V62l24 9-24 9" fill="#137a47" stroke="#137a47" stroke-width="3" stroke-linejoin="round"/><path d="M92 170C62 110 78 44 172 34" fill="none" stroke="#17211b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="173" cy="34" r="9" fill="#fff" stroke="#17211b" stroke-width="3"/></svg><b>By what’s going wrong</b></button>
-<button type="button" data-n="club"><svg viewBox="0 0 190 190" aria-hidden="true"><path d="M190 190v-34H70c-10 10-16 22-18 34z" fill="#f2dda6"/><path d="M178 0l-46 118" stroke="#17211b" stroke-width="6" stroke-linecap="round"/><path d="M136 112c-26-14-58-4-60 22-1 20 24 24 60 22z" fill="#17211b"/><circle cx="160" cy="143" r="12" fill="#fff" stroke="#17211b" stroke-width="3"/></svg><b>By club or shot</b></button>
+<button type="button" data-n="wrong"><i>Ticket A</i><b>By what’s going wrong</b></button>
+<button type="button" data-n="club"><i>Ticket B</i><b>By club or shot</b></button>
 </div>
 <input id="q" type="search" placeholder="Or search, like “three putts”" aria-label="Search lessons" autocomplete="off">
 </section>
@@ -122,12 +131,13 @@ dialog::backdrop{background:#17211bcc}
 <div id="lens" class="strip" role="group" aria-label="Video length"></div>
 <ul id="list"></ul>
 <button id="more" class="go alt" type="button" hidden>Show more</button>
+<button id="miss" class="link" type="button" data-sug="1" hidden>Can’t find your problem? Suggest it</button>
 <div id="none" hidden><p>Nothing here yet.</p><button id="any" class="go" type="button">Show every length</button></div>
 </section>
 </main>
 <footer><div class="in">
 <p>Coaches’ credentials are as given in each video’s own title or listing. Where none is shown, we only have the name.</p>
-<p>Privacy: this site has no accounts, cookies or tracking of its own. Videos are hosted and played by YouTube and belong to their creators; playing one is covered by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.</p>
+<p>Privacy: this site has no accounts, cookies or tracking of its own. Videos are hosted and played by YouTube and belong to their creators; playing one is covered by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.<span id="priv"></span></p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><span id="dt"></span><button id="shut" type="button">Close</button></div>
@@ -137,9 +147,18 @@ dialog::backdrop{background:#17211bcc}
 <h2>Up next</h2><ul id="next"></ul>
 </div>
 </dialog>
+<dialog id="sug" aria-labelledby="sl">
+<div class="dhead"><span></span><button id="sx" type="button">Close</button></div>
+<form id="sf"><label id="sl" for="st">What should we add?</label><p id="sp"></p>
+<textarea id="st" maxlength="400" required placeholder="Describe what’s going wrong"></textarea>
+<input class="trap" id="sb" type="checkbox" tabindex="-1" aria-hidden="true">
+<button class="go" id="sg" type="submit">Send suggestion</button><p id="sm" role="status"></p></form>
+</dialog>
 <script src="lessons.js?v=3"></script>
 <script>
 {
+// Web3Forms access key (public by design). Suggestions stay hidden until it is filled in.
+const KEY='';
 // The drill-down. [key, title, subtitle, question for the next layer, children] or [key, title, tags]
 const mental=[['nerves','First-tee nerves','course/nerves'],['spiral','One bad hole becomes two','course/badhole'],['temper','I lose my temper','course/temper'],['freeze','I freeze or overthink it','course/freeze'],['range','Good on the range, not the course','course/range'],['decisions','Penalties and bad decisions','course/strategy'],['back','I fall apart on the back nine','course/backnine']];
 const TREE=[
@@ -212,7 +231,7 @@ const draw=()=>{
  $('home').hidden=!!cur;$('doors').hidden=search;
  $('doors').querySelectorAll('button').forEach(b=>{b.style.viewTransitionName=cur?'none':'n-'+b.dataset.n;b.style.viewTransitionClass='o'});
  let h=path.map(n=>strip(n.up?n.up.kids:ROOTS,n)).join('');
- if(cur&&cur.kids)h+=all?strip(cur.kids,null):`<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`;
+ if(cur&&cur.kids)h+=all?strip(cur.kids,null):`<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}${KEY?'<button type="button" class="add" data-sug="1"><span><b>Something else?</b><small>Suggest one for us to add</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`;
  $('stack').innerHTML=h;
  $('stack').querySelectorAll('.strip').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');if(b)s.scrollLeft=b.offsetLeft-s.offsetLeft-(s.clientWidth-b.offsetWidth)/2});
  $('results').hidden=!(leaf||search);if(leaf||search)list()};
@@ -220,7 +239,7 @@ const list=()=>{const B=pool(),R=B.filter(v=>fits(v,L.find(l=>l[0]===ln))).sort(
  $('head').textContent=cur?cur.t:R.length+(R.length===1?' video':' videos');
  $('lens').innerHTML=L.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="${l[0]===ln}">${l[1]}<span>${B.filter(v=>fits(v,l)).length}</span></button>`).join('');
  $('list').innerHTML=R.slice(0,shown).map(card).join('');
- $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;$('any').hidden=!ln};
+ $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;$('any').hidden=!ln;$('miss').hidden=!KEY};
 const move=f=>{const go=()=>{f();draw();scrollTo(0,0)};
  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{})}else go()};
 const to=(n,a)=>move(()=>{cur=n;all=!!a;ln='';shown=18;$('q').value='';history.pushState(null,'',url())});
@@ -228,7 +247,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.n){const n=N[b.dataset.n];if(n!==cur||all)to(n)}
  else if(b.dataset.all)to(cur,true)
  else if(b.dataset.l!==undefined){ln=b.dataset.l;shown=18;history.replaceState(null,'',cur?url():location.href);const x=$('lens').scrollLeft;list();$('lens').scrollLeft=x;$('lens').querySelector(`[data-l="${ln}"]`).focus({preventScroll:true})}
- else if(b.dataset.id)play(b.dataset.id)});
+ else if(b.dataset.id)play(b.dataset.id)
+ else if(b.dataset.sug){$('sp').textContent=where()?'Under: '+where():'Tell us what you were looking for.';$('sm').textContent='';$('sg').disabled=false;if(!cur&&!$('st').value)$('st').value=$('q').value;$('sug').showModal()}});
+const where=()=>{const p=[];for(let n=cur;n;n=n.up)p.unshift(n.t);return p.join(' › ')};
+$('sx').onclick=()=>$('sug').close();
+$('sf').onsubmit=async e=>{e.preventDefault();const t=$('st').value.trim();if(!t)return;$('sg').disabled=true;$('sm').textContent='Sending…';
+ try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Golf tip videos: suggestion',from_name:'Golf tip videos',where:where()||'Home or search',suggestion:t,botcheck:$('sb').checked})});
+  if(!q.ok||!(await q.json()).success)throw 0;$('st').value='';$('sm').textContent='Thanks, we’ve got it.'}
+ catch(x){$('sm').textContent='That didn’t send. Please try again in a minute.';$('sg').disabled=false}};
 $('logo').onclick=()=>to(null);
 $('q').oninput=()=>{ln='';shown=18;draw()};
 $('more').onclick=()=>{shown+=18;list()};
@@ -253,6 +279,7 @@ $('yes').onclick=()=>{$('hq').textContent='Great. Now go and hit a few.';$('yes'
 $('no').onclick=()=>{if(queue[0])play(queue[0].id)};
 $('shut').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('close',()=>{now=null;stop()});
+if(KEY)$('priv').textContent=' Suggestions you send are delivered to us by Web3Forms, which keeps a copy.';
 window.__tree=N;read();draw();
 }
 </script>
