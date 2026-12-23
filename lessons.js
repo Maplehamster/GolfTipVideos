@@ -9,7 +9,7 @@ Ogx4YOjBmcI|596|How To Fix Your Golf Slice & Hook|Georgia Ball|PGA Professional|
 txG5LecJCr4|612|HOW TO FIX A GOLF SLICE|Rick Shiels|PGA Professional|swing/slice
 yPH3skcNkeA|710|STOP Slicing The Golf Ball - Alignment Stick Drill|Kerrod Gray|PGA golf pro|swing/slice
 HQhiO5W4fpc|112|Fixing a Hook and Hitting a Fade|Tim Johnson|PGA Professional|driver/hook
-w2-a0Or-N7I|135|Simple Solution to Pushes & Hooks|Robin Symes|PGA Professional|swing/hook
+w2-a0Or-N7I|135|Simple Solution to Pushes & Hooks|Robin Symes|PGA Professional|swing/hook swing/push
 aGr4F18d6Sc|416|GOLF - HOW TO STOP YOUR HOOK|Chris Ryan|PGA Professional|swing/hook
 EndU64gWnAQ|676|5 SIMPLE WAYS TO FIX YOUR GOLF HOOK - GUARANTEED|Rick Shiels|PGA Professional|swing/hook
 GJGLeg5XpcI|1063|You’ll NEVER Stop Hooking Your Irons If You Continue Doing This…|Harry|PGA Professional|swing/hook
@@ -210,4 +210,67 @@ LmCeFy2IcUY|85|How to Play an Uphill Lie Like the Pros - Golf Tips|Charles Frost
 wUYU4UKw51c|431|How to Hit Hill Lies in Golf|Lisa Longball||course/lies
 am-oCi8l8RY|285|The Secret to Overcoming 1st Tee Nerves - Golf Tips|Mark Crossfield|PGA Professional|course/nerves
 BeYN11MaMQ4|162|Three Tips to Calm Your Nerves on the Course - New Golfer|Christina Ricci|LPGA Teaching and Club Professional|course/nerves
-aCwQtwbTpWw|692|FIRST TEE NERVES // TXG Instructor Series // Gareth Raflewski|Gareth Raflewski||course/nerves`;
+aCwQtwbTpWw|692|FIRST TEE NERVES // TXG Instructor Series // Gareth Raflewski|Gareth Raflewski||course/nerves
+MFX7GgrgSrA|167|Stop Pulling Golf Shots Left|Mark Wood|PGA Golf Coach|swing/pull
+oLpTXn3ZfVc|151|Stop Pulling the Golf Ball|Mark Wood|PGA Golf Coach|swing/pull
+SkQj2WPhkIQ|187|How to Stop Pulling and Slicing Your Golf Shots|Mark Wood|PGA Golf Coach|swing/pull swing/slice
+-ksVUpDWOAk|320|Pulling Your Shots Left? Fix It with This Simple Weight Shift Drill!|Jessica Dickson|LPGA Professional|swing/pull
+pDTZZ6Akbhs|570|Golfer Couldn’t Stop PULLING HIS IRONS Until I Taught Him This Alignment Trick - Live Golf Lesson|Kerrod Gray|PGA pro|swing/pull
+x4SwResGRO0|388|How To Stop Pulling The Golf Ball Left - This Never Fails!|Coach Lockey|PGA Golf Professional|swing/pull
+VUuB7ET_hto|556|STOP PULLING YOUR GOLF SHOTS|Mark Crossfield|PGA Professional|swing/pull
+8H3-mMaE1W0|105|Why Your Golf Shots Pull Left|Ryan Dailey|PGA|swing/pull
+e4DrTySXyyI|119|How to Stop Pushing/Blocking your golf shots|Mark Wood|PGA Golf Coach|swing/push
+eObyIut4_Hg|383|GENIUS Drill to STOP PUSHING The Golf Ball Right|Kerrod Gray & Liam James|PGA pro|swing/push
+qSUHeUjSL2I|367|HOW TO STOP HITTING PUSH AND PULL SHOTS|Chris Ryan|PGA Professional|swing/push swing/pull swing/twoway
+ha72GQ5rvV4|191|Fix Your High Push Cuts|Robin Symes|PGA Professional|swing/push swing/slice
+8PEHE0tNKIM|163|Stop Pushing the Golf Ball Right - Fix Your Straight Right Miss!|Jim LaBuda||swing/push
+b4GGwfSAUR8|200|Stop Blocking Your Irons With This Simple Drill|Jay Kelly||swing/push
+o_w0WPy824g|125|HOW TO STOP THE TWO WAY MISS!|Richard Cartwright|PGA|swing/twoway
+diArEzXCmgI|573|Perfect Golf Swing Takeaway to Stop Your 2 Way Miss|Andy Carter||swing/twoway
+kIbHEvsB8sg|351|Stop the 2-Way Miss: Hit Your Driver Dead Straight Every Time|Nick Kumpis||swing/twoway driver/straight
+_V_ShMmIMz8|993|WHY YOUR GRIP IS KILLING YOUR GOLF SWING!! HOW TO FIX IT NOW!!|Shawn Clement||swing/twoway swing/setup
+chvSXPCpcAY|624|2 SIMPLE WAYS TO FIX YOUR HOOK - Golf Lesson Tips|Andy Carter||swing/hook
+wr0mZ9gtCEE|238|How to Stop Striking the golf ball from off the toe|Mark Wood|PGA Advanced Professional|irons/toe
+hHRd-a6FOq8|191|Avoid Hitting Off the Toe - School of Golf - Golf Channel|Martin Hall|Golf Channel instructor|irons/toe
+EgzB8MO0cXs|119|Fault Fixer - #11 Stop Hitting The Toe|Barney Puttick|Golf Monthly Top 25 Coach|irons/toe
+KuEymnt3g5s|157|This is WHY You Miss the Center of the Club Face - Golf Ball Striking|Jim LaBuda||irons/toe
+QnKHkmKBnbk|345|STOP Hitting It Off The Toe! (Stay In The Shot For Centered Contact)|Milo Lines & Ed Lasater||irons/toe
+SHEwY4qu1JI|515|Stop Hitting Off the Toe - [ Learn the Cause, Cure and a Drill for this Common Fault ]|Mike Wilson||irons/toe
+9yykU3qvRLs|89|Stop hitting the ball off the heel of the golf club|Duncan Woolger|Master Professional|irons/shanks
+P2vl9qr6YsM|201|Why All Your Irons Go the Same Distance|Oli Tucker||irons/gaps
+bPy_CO0lPVg|225|Why your irons go the same distance and what you can do to stop it! #subscribe #golftips|Richard Cartwright|PGA|irons/gaps
+DDItSJOrSi0|937|How To: STOP Hitting All Irons The Same Distance|Dave Fink||irons/gaps
+6-Py8Bl_9VY|1351|How Far Do Your Irons Go? - Ideal Process to Know Your Yardages|Thomas Campbell|PGA Professional|irons/gaps
+qdRSOKvjNZU|286|How to hit irons Consistently (Simple Golf Tips)|Rick Shiels|PGA Golf Professional|irons/strike
+_h3iyyx0tAI|649|How to Strike Your Irons Pure Every Time...|Georgia Ball|PGA Coach|irons/strike
+7OAUikYuzW0|126|How To Compress The Ball With Your Irons|Scott Parry|PGA Professional|irons/strike
+u19ONau6QUs|240|No More High & Weak Iron Shots|Andrew Rice|PGA Professional|irons/high
+wboJXc4v97E|268|Stop hitting high weak iron shots|Niall McGill||irons/high
+8V2RUEhWs8M|315|How To Lower Your Ball Flight Golf Swing Tip|Michael Newton||irons/high
+6l5W6Z38peA|119|How to lower your golf ball flight with irons - Angel Yin|Angel Yin & Nick Clearwater|LPGA pro and GOLFTEC instructor|irons/high
+T0p75NlVKa4|356|How to: Hit your golf ball VERY HIGH or SUPER LOW|Rick Shiels|PGA Golf Professional|irons/high irons/low
+YkGiGAZCuSQ|417|Golf game: High ball and low ball|Mark Smith|PGA pro|irons/high irons/low
+3Nc7_9SxnxI|327|How to Hit High Golf Shots - It's So Easy When You Know This!|Kerrod Gray & Trey Niven|PGA pro|irons/low
+2I3j7XATph8|495|HOW TO HIT TOWERING IRON SHOTS|Piers Ward & Andy Proudman|PGA Professionals|irons/low
+tG_nCwQ-r7o|393|How to Hit the Ball Higher — Launch It High & Far Consistently!|Jimmy Shaw||irons/low
+qARj_TgnCcg|350|How To Hit Your Irons HIGHER…|James Robinson||irons/low
+eP4pB6rbseE|505|How To Create BACKSPIN with WEDGES|Kerrod Gray & Simon Dyson|PGA pro|chipping/spin
+5jmDRgOzSHs|332|How To GET BACKSPIN On Your WEDGES In Golf|Alistair Davies|Advanced Fellow of the PGA|chipping/spin
+N-YdxsNz6g8|265|How to Create Backspin on your Wedge Shots|Mark Wood|PGA Golf Coach|chipping/spin
+n0NM6b9IhP0|823|One Adjustment That Makes Wedges Spin Like Magic|Roger King||chipping/spin
+izWPHHW8GpM|88|Xander Schauffele's Backspin Trick Makes Your Wedges Deadly|Xander Schauffele|PGA Tour pro|chipping/spin
+thLR5ADuOtU|199|Golf course strategy to lower your scores|Andy Proudman|PGA Professional|course/strategy
+wZv-ZFjYEjE|554|Adjust, Avoid, Allow: A Smarter Strategy for Your Next Round of Golf - Titleist|Andy Proudman & Piers Ward|PGA Professionals|course/strategy
+l2P526CiGs8|98|Three Course Management Tips to Save you Strokes|Nick Clearwater|GOLFTEC VP of Instruction|course/strategy
+sc5QARJHFHI|138|Golf Course Management: Right Club Off the Tee|Sean Casey|PGA Teacher of the Year|course/strategy
+IeYsTleg9tQ|504|Strategy Off the Tee and Throughout the Game - Padraig Harrington|Padraig Harrington|Tour professional|course/strategy
+wdBsUQG8hbk|1769|Golf's #1 Strategist Fixes the 6 Shots You Keep Screwing Up|Scott Fawcett|Course strategist|course/strategy
+6fzSAj3NeBo|429|SIMPLE tips to LOWER your scores on the golf course!|James Edge||course/strategy
+IY_Dvh26-SA|846|These 5 Mistakes Are Why You Keep Making Double Bogeys|Jon Sherman||course/badhole course/strategy
+OMEJF3kmVjU|72|Mental Strategies to Let Go of Bad Shots in Golf|Dr Patrick Cohn|Golf mental coach|course/badhole
+0RYAifLo6PI|102|Mental Game Tip: Bounce Back From A Bad Shot|Gavin Parker|PGA pro|course/badhole
+AJ2JArvtSdA|231|Golf's Biggest Secret: Bouncing Back Mentally|Kumiko|Mental golf coach|course/badhole course/backnine
+iYZSo-xQV9o|808|HOW TO KEEP A GREAT GOLF ROUND GOING|Danny Maude|PGA Professional|course/backnine
+g-UA-V_kkW8|364|Getting tired on the back 9? 5 top tips to help you finish fresh.|Anne Rollo||course/backnine
+rYkv1ury45I|307|How to Manage the Driver Yips: Golf Psychology Tips|Dr Patrick Cohn|Golf mental coach|course/freeze
+nseZAoF1-Oo|197|How To: Stop Freezing Over The Golf Ball Before You Swing|Jim McLean||course/freeze`;

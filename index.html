@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Golf tip videos: find the fix for your swing</title>
-<meta name="description" content="Pick what’s going wrong, from three-putts to a sliced driver, choose how long you’ve got, and watch a golf coach fix it.">
+<meta name="description" content="Slicing, topping, three-putting or blowing up on one hole? Pick what you’re seeing, choose how long you’ve got, and watch a golf coach fix it.">
 <meta property="og:title" content="Golf tip videos">
 <meta property="og:description" content="Pick what’s going wrong, choose how long you’ve got, and watch a golf coach fix it.">
 <meta property="og:url" content="https://www.golftipvideos.com/">
@@ -35,6 +35,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 #areas .g{opacity:.55}
 @media(min-width:760px){#areas{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:460px){#areas button{font-size:14px}}
+#view{display:inline-flex;background:#0004;border-radius:24px;padding:4px;margin:0 0 14px}
+@media(min-width:900px){#q{margin-right:14px}}
+#view button{min-height:44px;padding:4px 18px;border:0;border-radius:20px;background:none;font-weight:600}
+#view button[aria-pressed=true]{background:#fff;color:#10241a}
+#syms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#syms button{display:flex;flex-direction:column;gap:6px;text-align:left;background:#0003;border:2px solid #ffffff40;border-radius:12px;padding:14px}
+#syms b{font:700 25px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;text-wrap:balance}
+#syms small{font-size:15px;line-height:1.3;opacity:.9}
+#syms button:hover{border-color:#fff}
+#syms button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
+@media(max-width:900px){#syms{grid-template-columns:1fr;gap:8px}#syms button{gap:2px;padding:10px 14px}#syms b{font-size:24px}}
+.top #hand{margin:12px 0 0;font-size:15px}
 .ask{font:600 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:20px 0 10px}
 .top .ask{margin:20px 0 10px;max-width:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -85,11 +97,13 @@ dialog::backdrop{background:#000d}
 </head>
 <body>
 <header class="top"><div class="in">
-<h1>What do you want to fix?</h1>
-<p>Pick the part of your game, then the problem, then how long you’ve got.</p>
+<h1>What’s going wrong?</h1>
+<p>Tell us what you’re seeing and we’ll find you a lesson.</p>
 <input id="q" type="search" placeholder="Or search: three putts, shank, hybrid…" aria-label="Search lessons" autocomplete="off">
+<div id="view" role="group" aria-label="How to browse"><button type="button" data-k="sym">What I’m seeing</button><button type="button" data-k="clubs">By club or shot</button></div>
+<div id="syms" role="group" aria-label="What you’re seeing"></div>
 <div id="areas" role="group" aria-label="Part of your game"></div>
-<div id="step2" hidden><p class="ask" id="ask"></p><div id="topics" class="chips" role="group" aria-label="Problem"></div></div>
+<div id="step2" hidden><p class="ask" id="ask"></p><div id="topics" class="chips" role="group" aria-label="Problem"></div><p id="hand" hidden>Left and right are for right-handers. Left-handed? Swap them.</p></div>
 </div></header>
 <div class="bar"><div class="in chips" id="lens" role="group" aria-label="Video length"></div></div>
 <main class="in">
@@ -110,7 +124,7 @@ dialog::backdrop{background:#000d}
 <h2>Up next</h2><ul id="next"></ul>
 </div>
 </dialog>
-<script src="lessons.js?v=1"></script>
+<script src="lessons.js?v=2"></script>
 <script>
 {
 const flag='<path class="g" d="M46 20V8l8 3-8 3"/>';
@@ -118,39 +132,58 @@ const A=[
 ['putting','Putting','<ellipse class="b" cx="42" cy="16" rx="9" ry="4.500"/><circle class="b" cx="14" cy="50" r="5"/><path d="M19 44C28 36 30 28 38 22" stroke-dasharray="4 6"/>','What’s wrong with the putting?',
  [['lag','Lag putting & three-putts'],['short','Short putts'],['greens','Reading greens'],['drills','Stroke & putting drills'],['confidence','Confidence'],['yips','Yips']]],
 ['chipping','Chipping & pitching',flag+'<circle class="b" cx="10" cy="52" r="5"/><path d="M13 44C18 18 36 12 46 30" stroke-dasharray="4 6"/><path d="M4 59h54"/>','What’s wrong around the green?',
- [['basics','Chipping basics'],['duffs','Duffed & thinned chips'],['distance','Pitching & distance control'],['flop','High, soft shots'],['yips','Chipping yips']]],
+ [['basics','Chipping basics'],['duffs','Duffed & thinned chips'],['distance','Pitching & distance control'],['flop','High, soft shots'],['spin','Backspin & stopping it'],['yips','Chipping yips']]],
 ['bunkers','Bunkers','<path d="M4 46c4 14 52 14 56 0-10-6-16 2-28 0S14 40 4 46z"/><circle class="b" cx="28" cy="50" r="4"/><path d="M29 38C32 16 44 8 56 14" stroke-dasharray="4 6"/>','What kind of bunker trouble?',
  [['greenside','Getting out, greenside'],['plugged','Plugged & buried'],['fairway','Fairway bunkers']]],
 ['irons','Irons','<path d="M44 4L26 42"/><path d="M26 42c-8 0-16 4-18 12 10 4 20 0 24-10z"/><circle class="b" cx="46" cy="52" r="5"/>','What’s happening with the irons?',
- [['strike','Solid striking'],['fat','Hitting it fat'],['topped','Topping it'],['shanks','Shanks']]],
+ [['strike','Solid striking'],['fat','Hitting it fat'],['topped','Topping it'],['shanks','Shanks & heel strikes'],['toe','Off the toe'],['gaps','Distance gaps'],['high','Too high & weak'],['low','Too low']]],
 ['woods','Woods & hybrids','<path d="M48 4L30 42"/><path d="M31 41c-10-4-23 0-23 9 0 6 9 6 24 5z"/><circle class="b" cx="46" cy="52" r="5"/>','What’s happening with the woods?',
  [['fairway','Fairway woods'],['hybrids','Hybrids'],['topping','Topping them']]],
 ['driver','Driver','<path d="M50 4L34 38"/><path d="M35 36C22 28 4 34 4 47c0 10 16 9 31 7z"/><circle class="b" cx="48" cy="42" r="5"/><path d="M48 48v12"/>','What’s the driver doing?',
  [['slice','Slicing it'],['hook','Hooking it'],['straight','Hitting it straight'],['distance','More distance'],['popups','Pop-ups & skying']]],
 ['swing','Full swing','<path d="M12 50A26 26 0 1 1 52 50"/><path d="M52 50l1-10M52 50l-10-1"/><path d="M32 34L18 18"/><circle class="b" cx="32" cy="34" r="4"/>','What’s wrong with the swing?',
- [['slice','Slice'],['hook','Hook'],['overtop','Over the top'],['early','Early extension'],['weight','Weight shift & hips'],['timing','Timing & tempo'],['inconsistent','Inconsistency'],['setup','Grip, setup & aim']]],
+ [['slice','Slice'],['hook','Hook'],['pull','Pulls'],['push','Pushes'],['twoway','Two-way miss'],['overtop','Over the top'],['early','Early extension'],['weight','Weight shift & hips'],['timing','Timing & tempo'],['inconsistent','Inconsistency'],['setup','Grip, setup & aim']]],
 ['course','On the course','<path d="M4 56C16 34 28 34 36 44S52 50 60 38"/><path d="M26 36V8l14 6-14 6"/>','What’s tricky out there?',
- [['lies','Slopes, rough & awkward lies'],['nerves','Nerves & first tee']]]];
+ [['lies','Slopes, rough & awkward lies'],['nerves','Nerves & first tee'],['strategy','Course management'],['badhole','Bouncing back'],['freeze','Freezing over the ball'],['backnine','Back nine']]]];
+// What the golfer notices. Each problem lists the area/problem tags it draws from.
+const S=[
+['direction','It won’t go straight','Slices, hooks, pulls and pushes','Where does the ball go?',
+ [['slice','Curves right (slice)','swing/slice driver/slice'],['hook','Curves left (hook)','swing/hook driver/hook'],['pull','Straight left (pull)','swing/pull'],['push','Straight right (push)','swing/push'],['either','Could go either way','swing/twoway']]],
+['contact','I’m not hitting it clean','Fat, thin, shanked or off the toe','What does the strike feel like?',
+ [['ground','Ground first (fat)','irons/fat'],['thin','Thin or topped','irons/topped woods/topping'],['shank','Off the heel & shanks','irons/shanks'],['toe','Off the toe','irons/toe'],['popup','Popping it up','driver/popups']]],
+['length','I’m coming up short','Short drives, random iron distances','What’s happening to the distance?',
+ [['tee','Short off the tee','driver/distance'],['irons','Random iron distances','irons/gaps irons/strike'],['high','High and weak','irons/high'],['low','Low bullets','irons/low']]],
+['green','I waste shots near the green','Putts, chips and bunkers','Where do the shots go?',
+ [['pace','Putts way short or long','putting/lag'],['tiddlers','Missing short putts','putting/short'],['chips','Duffed & thinned chips','chipping/duffs'],['sand','Stuck in bunkers','bunkers/greenside bunkers/plugged'],['hold','Ball won’t stop on the green','chipping/spin chipping/flop']]],
+['score','One bad hole ruins my card','Penalties, nerves and blow-ups','How does the round go wrong?',
+ [['penalties','Penalty shots off the tee','course/strategy driver/straight'],['spiral','One bad hole becomes two','course/badhole'],['freeze','Freezing & yips','course/freeze course/nerves putting/yips chipping/yips'],['back-nine','Falling apart on the back nine','course/backnine']]]];
 const L=[['','Any length',-1,1e9],['under-3','0–3 min',-1,180],['3-to-6','3–6 min',180,360],['6-to-10','6–10 min',360,600],['over-10','Over 10 min',600,1e9]];
-const name={};for(const a of A)for(const t of a[4])name[a[0]+'/'+t[0]]=a[1]+' '+t[1];
+const name={};for(const a of A)for(const t of a[4]){t[2]=a[0]+'/'+t[0];name[t[2]]=a[1]+' '+t[1]}
+for(const a of S)for(const t of a[4])for(const g of t[2].split(' '))name[g]+=' '+t[1];
+for(const a of S.concat(A)){a.tags=t=>new Set(a[4].filter(x=>!t||x[0]===t).flatMap(x=>x[2].split(' ')))}
 const V=LESSONS.split('\n').map(r=>{const [id,s,t,c,k,p]=r.split('|'),P=p.split(' ');return{id,s:+s,t,c,k,P,x:(t+' '+c+' '+P.map(z=>name[z]).join(' ')).toLowerCase().replace(/[-‘’']/g,' ')}});
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let area='',topic='',ln='',shown=24;
-const row=()=>A.find(a=>a[0]===area);
-const read=()=>{let h=location.hash.slice(1);area=topic=ln='';shown=24;
- const a=A.find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(a){area=a[0];h=h.slice(a[0].length+1);const t=a[4].find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(t){topic=t[0];h=h.slice(t[0].length+1)}}
+let area='',topic='',ln='',shown=24,view='sym';
+const G=S.concat(A),row=()=>G.find(a=>a[0]===area);
+const read=()=>{let h=location.hash.slice(1);area=topic=ln='';shown=24;view='sym';
+ if(h==='clubs'||h.startsWith('clubs-')){view='clubs';h=h.slice(6)}
+ const a=G.find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(a){area=a[0];view=A.includes(a)?'clubs':'sym';h=h.slice(a[0].length+1);const t=a[4].find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(t){topic=t[0];h=h.slice(t[0].length+1)}}
  if(L.some(x=>x[0]===h))ln=h};
-const save=()=>{shown=24;history.pushState(null,'','#'+[area,topic,ln].filter(Boolean).join('-'));draw()};
+const save=()=>{shown=24;history.pushState(null,'','#'+[area||(view==='clubs'?'clubs':''),topic,ln].filter(Boolean).join('-'));draw()};
 const words=()=>$('q').value.toLowerCase().replace(/[-‘’']/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,''):w).map(w=>w==='3'?'three':w);
 const hit=(v,w)=>w.every(z=>v.x.includes(z)||(z==='three'&&/\b3\b/.test(v.x)));
 const fits=(v,l)=>v.s>l[2]&&v.s<=l[3];
-const inA=(v,a,t)=>v.P.some(p=>t?p===a+'/'+t:p.startsWith(a+'/'));
+const inA=(v,a,t)=>{const g=G.find(x=>x[0]===a).tags(t);return v.P.some(p=>g.has(p))};
 const dur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const card=v=>`<li><button type="button" class="card" data-id="${v.id}"><span class="pic"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${dur(v.s)}</b></span><span class="txt"><strong>${esc(v.t)}</strong><small><em>${esc(v.c)}</em>${esc(v.k)}</small></span></button></li>`;
 const base=()=>{const w=words();return V.filter(v=>(!area||inA(v,area,topic))&&hit(v,w))};
 const result=()=>base().filter(v=>fits(v,L.find(l=>l[0]===ln))).sort((a,b)=>a.s-b.s);
 $('areas').innerHTML=A.map(a=>`<button type="button" data-k="${a[0]}"><svg viewBox="0 0 64 64" aria-hidden="true">${a[2]}</svg>${esc(a[1])}</button>`).join('');
+$('syms').innerHTML=S.map(a=>`<button type="button" data-k="${a[0]}"><b>${a[1]}</b><small>${a[2]}</small></button>`).join('');
 const draw=()=>{
+ for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.k===view);
+ for(const b of $('syms').children)b.setAttribute('aria-pressed',b.dataset.k===area);
+ $('syms').hidden=view!=='sym';$('areas').hidden=view!=='clubs';$('hand').hidden=area!=='direction';
  const a=row(),w=words(),B=base(),R=result();
  for(const b of $('areas').children)b.setAttribute('aria-pressed',b.dataset.k===area);
  $('step2').hidden=!a;
@@ -162,8 +195,8 @@ const draw=()=>{
  $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;
  $('any').textContent=ln?'Show every length':'Clear search'};
 const tap=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;f(b.dataset.k);save();document.querySelector(`#${id} [data-k="${b.dataset.k}"]`)?.focus({preventScroll:true})});
-tap('areas',k=>{area=area===k?'':k;topic=''});tap('topics',k=>{topic=k;if(innerWidth<760)setTimeout(()=>$('lens').parentNode.scrollIntoView({block:'start'}),0)});tap('lens',k=>ln=k);
-$('q').oninput=()=>{if(area){area=topic='';history.replaceState(null,'','#'+ln)}shown=24;draw()};
+for(const i of['areas','syms'])tap(i,k=>{area=area===k?'':k;topic='';if(area&&innerWidth<760)setTimeout(()=>$('ask').scrollIntoView({block:'start'}),0)});tap('view',k=>{view=k;area=topic=''});tap('topics',k=>{topic=k;if(innerWidth<760)setTimeout(()=>$('lens').parentNode.scrollIntoView({block:'start'}),0)});tap('lens',k=>ln=k);
+$('q').oninput=()=>{if(area){area=topic='';history.replaceState(null,'','#'+[view==='clubs'?'clubs':'',ln].filter(Boolean).join('-'))}shown=24;draw()};
 $('more').onclick=()=>{shown+=24;draw()};
 $('any').onclick=()=>{if(ln)ln='';else $('q').value='';save()};
 addEventListener('hashchange',()=>{read();draw()});addEventListener('popstate',()=>{read();draw()});
@@ -172,8 +205,8 @@ addEventListener('hashchange',()=>{read();draw()});addEventListener('popstate',(
 let api,player,cur,queue=[];const seen=new Set();
 const ready=()=>api||=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s)});
 const pick=v=>{const near=x=>x.P.some(p=>v.P.includes(p))?2:x.P.some(p=>v.P.some(q=>q.split('/')[0]===p.split('/')[0]))?1:0;
- const here=area&&topic?area+'/'+topic:'';
- return V.filter(x=>x!==v&&!seen.has(x.id)&&near(x)).sort((a,b)=>(here?b.P.includes(here)-a.P.includes(here):0)||near(b)-near(a)||Math.abs(a.s-v.s)-Math.abs(b.s-v.s)).slice(0,3)};
+ const here=area&&topic?row().tags(topic):null,at=x=>here&&x.P.some(p=>here.has(p))?1:0;
+ return V.filter(x=>x!==v&&!seen.has(x.id)&&near(x)).sort((a,b)=>at(b)-at(a)||near(b)-near(a)||Math.abs(a.s-v.s)-Math.abs(b.s-v.s)).slice(0,3)};
 const stop=()=>{try{player?.destroy()}catch(e){}player=null;$('stage').innerHTML=''};
 const finish=msg=>{stop();const n=queue[0];$('stage').innerHTML=`<div id="end"><p>${msg}</p>${n?`<button type="button" class="go" data-id="${n.id}">Next: ${esc(n.c)}, ${dur(n.s)}</button>`:''}<button type="button" class="go" data-id="${cur.id}">Watch again</button></div>`};
 const play=async id=>{const v=cur=V.find(x=>x.id===id);seen.add(id);queue=pick(v);stop();
