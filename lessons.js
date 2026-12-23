@@ -57,11 +57,11 @@ wYmqBHzWkNA|430|THE SHANK! QUICK FIX|Chris Ryan|PGA Professional|irons/shanks
 5ZJ5iiEkmfw|447|Cure the Shanks: How to Stop Shanking Golf Shots by Herman Williams, PGA|Herman Williams|PGA Teaching Pro|irons/shanks
 SRVWhGQRmM8|595|Simple Way To Fix The Shank - 3 Main Causes|Kerrod Gray|PGA golf coach|irons/shanks
 OTrXKvERCFc|114|How to play the hardest shot in golf|Gareth Johnston|PGA Professional|bunkers/greenside
-OXhO8qZ-mZA|168|The easiest way to hit different distance bunker shots by Craig Hocknull, PGA.|Craig Hocknull|PGA|bunkers/greenside
-RFt2ca48w64|171|PGA Personal Lessons: A guaranteed bunker shot saviour|Anthony Summers|PGA of Australia professional|bunkers/greenside
+OXhO8qZ-mZA|168|The easiest way to hit different distance bunker shots by Craig Hocknull, PGA.|Craig Hocknull|PGA|bunkers/greenside bunkers/far
+RFt2ca48w64|171|PGA Personal Lessons: A guaranteed bunker shot saviour|Anthony Summers|PGA of Australia professional|bunkers/greenside bunkers/out
 niwLBsGXyUE|261|Bunker Shots Made Easy|Brian Fitzgerald|Australian PGA Professional|bunkers/greenside
 VPJWQh0O1qU|545|Bunker Shots Are So Much Easier When You Know This|Todd Kolb|PGA teaching professional|bunkers/greenside
-0f2dE_UDsjY|547|How to Hit Bunker Shots Made Easy|Todd Kolb|PGA teaching professional|bunkers/greenside
+0f2dE_UDsjY|547|How to Hit Bunker Shots Made Easy|Todd Kolb|PGA teaching professional|bunkers/greenside bunkers/out
 HNRB7kUgU7o|130|How to Judge Your Putting Distance and Avoid Three Putts - 3 Putting Golf Lesson|David Nable|Golf University coach|putting/lag
 DRPOAjQ7hfo|217|How to Stop 3 Putting: String Drill (Golf's #1 Lag Instructor Clay Ballard)|Clay Ballard|Golf instructor|putting/lag
 NoMINvMhaZA|291|Stop 3-Putting! Easy Lag Putting Drill to Lower Your Scores|Sara Sanders|LPGA Professional|putting/lag
@@ -96,12 +96,12 @@ omKO29bvgX8|670|This Ridiculously Simple Chipping Technique Every Golfer Must Kn
 lLMrTskZErs|200|Golf Tips: Chipping fundamentals|Gary Alliss|Golf Monthly Top 25 Coach|chipping/basics
 ACqiSvumv10|279|CHIPPING & PITCHING FUNDAMENTALS|Ryan Rastall|PGA Professional|chipping/basics chipping/distance
 IL1eeg0V0w4|283|How to chip like a Pro! Lesson 1|Sean Towndrow|PGA and NZPGA pro|chipping/basics
-MvizlW0C85I|307|3KEYS TO STOP DUFFING YOUR CHIPS|Chris Ryan|PGA Professional|chipping/duffs
-ADM5kSw5vxc|57|A quick fix to stop thinning your chips!|Jack Roberts|PGA pro|chipping/duffs
-MweOFfZClBo|264|How To Stop Thinning Chip Shots (best way)|Kerrod Gray & Simon Dyson|PGA pro|chipping/duffs
-PFpDnPOHXjs|585|How to Stop Chunking and Skulling Your Chip Shots!|Jerry Crowell|PGA|chipping/duffs
-9wJnPPt98Pg|232|How To Stop THINNING And CHUNKING Your Chips Shots - Golf Fitness Tips!|Eric Lillybridge|PGA pro|chipping/duffs
-_y38g-1xXjs|139|Strike Your Chip Shots Solid|Robin Symes|PGA Professional|chipping/duffs
+MvizlW0C85I|307|3KEYS TO STOP DUFFING YOUR CHIPS|Chris Ryan|PGA Professional|chipping/duff
+ADM5kSw5vxc|57|A quick fix to stop thinning your chips!|Jack Roberts|PGA pro|chipping/thin
+MweOFfZClBo|264|How To Stop Thinning Chip Shots (best way)|Kerrod Gray & Simon Dyson|PGA pro|chipping/duff chipping/thin
+PFpDnPOHXjs|585|How to Stop Chunking and Skulling Your Chip Shots!|Jerry Crowell|PGA|chipping/duff chipping/thin
+9wJnPPt98Pg|232|How To Stop THINNING And CHUNKING Your Chips Shots - Golf Fitness Tips!|Eric Lillybridge|PGA pro|chipping/duff chipping/thin
+_y38g-1xXjs|139|Strike Your Chip Shots Solid|Robin Symes|PGA Professional|chipping/duff chipping/thin
 C0Tx_OMv6do|679|DAN GRIEVE FIXES THE CHIPPING YIPS! 4 Handicap Golf Lesson|Dan Grieve|Top 50 short game coach|chipping/yips
 wIA0sP8pH-k|267|Pitching - 3 Ways To Control Your Distance With Your Wedges|Brian Fitzgerald|Australian PGA Professional|chipping/distance
 GPh6ttYc9_g|248|Chris Ryan’s Tips for Dialling in Wedge Distances|Chris Ryan|PGA Professional|chipping/distance
@@ -267,10 +267,47 @@ IeYsTleg9tQ|504|Strategy Off the Tee and Throughout the Game - Padraig Harringto
 wdBsUQG8hbk|1769|Golf's #1 Strategist Fixes the 6 Shots You Keep Screwing Up|Scott Fawcett|Course strategist|course/strategy
 6fzSAj3NeBo|429|SIMPLE tips to LOWER your scores on the golf course!|James Edge||course/strategy
 IY_Dvh26-SA|846|These 5 Mistakes Are Why You Keep Making Double Bogeys|Jon Sherman||course/badhole course/strategy
-OMEJF3kmVjU|72|Mental Strategies to Let Go of Bad Shots in Golf|Dr Patrick Cohn|Golf mental coach|course/badhole
-0RYAifLo6PI|102|Mental Game Tip: Bounce Back From A Bad Shot|Gavin Parker|PGA pro|course/badhole
+OMEJF3kmVjU|72|Mental Strategies to Let Go of Bad Shots in Golf|Dr Patrick Cohn|Golf mental coach|course/badhole course/temper
+0RYAifLo6PI|102|Mental Game Tip: Bounce Back From A Bad Shot|Gavin Parker|PGA pro|course/badhole course/temper
 AJ2JArvtSdA|231|Golf's Biggest Secret: Bouncing Back Mentally|Kumiko|Mental golf coach|course/badhole course/backnine
 iYZSo-xQV9o|808|HOW TO KEEP A GREAT GOLF ROUND GOING|Danny Maude|PGA Professional|course/backnine
 g-UA-V_kkW8|364|Getting tired on the back 9? 5 top tips to help you finish fresh.|Anne Rollo||course/backnine
 rYkv1ury45I|307|How to Manage the Driver Yips: Golf Psychology Tips|Dr Patrick Cohn|Golf mental coach|course/freeze
-nseZAoF1-Oo|197|How To: Stop Freezing Over The Golf Ball Before You Swing|Jim McLean||course/freeze`;
+nseZAoF1-Oo|197|How To: Stop Freezing Over The Golf Ball Before You Swing|Jim McLean||course/freeze
+MkpzzUFJFHE|168|Making the right choice of shots around the green, with Philip Baird - PGA Professional.|Philip Baird|PGA Professional|chipping/choice
+z8lc70uwnIA|409|Learn The BUMP & RUN In 6 Minutes!|Mike Pitt||chipping/choice
+UWuaxIKKd6c|407|How to play the chip and run with 3 DIFFERENT CLUBS.|Darren Arber||chipping/choice
+C1ikEDbO940|355|HOW TO PLAY THE LONG BUMP AND RUN|Chris Ryan|PGA Professional|chipping/choice
+gMjbtPXo8E8|640|3 Golf Shots that will Lower Your Scores Around the Green|Danny Maude|PGA Professional|chipping/choice
+eBSygITdAJc|750|3 SHORT GAME SHOTS YOU NEED TO MASTER|Chris Ryan|PGA Professional|chipping/choice
+IvI--1UkjS0|154|The 40-Yard Bump and Run|David Nesbitt|PGA Professional|chipping/choice
+uvKZODb5H_I|422|THUMBS DOWN. This Technique Makes Chipping Around The Green So Easy!!|Coach Lockey|PGA Golf Professional|chipping/basics
+KpRk8TD4EhU|500|NEVER DUFF A CHIP SHOT AGAIN|Ali Taylor||chipping/duff
+IszLO1BkxLg|515|The Reason You DUFF Chips & How To Fix It INSTANTLY|Andy Carter||chipping/duff
+eoE53CPBn6s|153|STOP THINNING YOUR CHIP SHOTS|Andy Proudman|PGA Professional|chipping/thin
+biT-mB034Nw|181|How to Get Out of a Sand Bunker|Brian Hughes|PGA Master Professional|bunkers/greenside bunkers/out
+jRpjhreW5Vc|113|If You Can't Get Your Ball Out Of A Bunker You Need To Do This|Brian Fitzgerald|Australian PGA Professional|bunkers/greenside bunkers/out
+Bdk5qh5JGxY|305|THE KEY TO GREAT BUNKER PLAY AND HOW TO STOP DIGGING|Kerrod Gray|PGA pro|bunkers/greenside bunkers/out
+aeNpvVjcPHQ|121|Simplify your bunker shots|Chris Donovan|PGA Professional|bunkers/greenside bunkers/out
+mGhQlgpF_Bc|98|Get Out of the Bunker Consistently by Improving Your Alignment - Golf Tips|Mark Sheftic|PGA Coach|bunkers/greenside bunkers/out
+lv67GFhHAYc|679|Once You Learn This Move, Bunker Shots Feel Effortless|Danny Maude|PGA Professional|bunkers/greenside bunkers/out bunkers/far
+kMsP-FDodeY|80|How To Hit A Buried Golf Ball Out Of The Bunker|Terry Crick|PGA Teaching Professional|bunkers/plugged
+h-D6z8Hh3TI|320|STOP THINNING BUNKER SHOTS|Chris Ryan|PGA Professional|bunkers/greenside bunkers/far
+x3WR9u6y2UM|235|HOW TO CONTROL DISTANCE FROM BUNKERS|Van Phillips||bunkers/greenside bunkers/far
+B79BDi3L_WM|280|NEVER Miss 3 Foot Putts Again!|Kerrod Gray|PGA pro|putting/short putting/confidence
+AiP9tpT5Sfc|158|Why You Push Your Short Putts Right (And How To Fix It)|Brian Fitzgerald|Australian PGA Professional|putting/short
+GsIhDf14wPk|550|2 Putting Drills to Hole More Short Putts & Eliminate 3 Putts - Performance Putting Practice|Darren Arber||putting/short putting/lag
+mqL3lrvoenw|171|Overcoming Golf Anxiety: How to Deal With 1st Tee Nerves|Dr Noel|Golf coach|course/nerves
+CBUxNWhzDJI|154|How to Crush First Tee Jitters|Ben Bockin||course/nerves
+LY8I7unX7w0|525|Why Do I Hit It GREAT On The Range & Terrible On The Course?|Clay Ballard|Golf instructor|course/range
+Q31OtEuYRNw|446|GOLF TIP: Do you hit it great on the range but struggle on the course? *Solution!*|Joe Lovery||course/range
+rUIRmfV1mmQ|1263|Why You Hit It GREAT On The Range But TERRIBLE On The Course|Jay Kelly||course/range
+zo40ucAU9wE|576|I Am Changing The Way I Practice At Golf Because We Have This All Wrong|Mark Crossfield|PGA Professional|course/range
+HjIrNgxe4zU|1977|How to Take Your Range Game to the Course!|Marcus Bell & Karl Morris|Golf coaches|course/range
+7HQ3l81bCe4|94|Golf: Anger Management on the Course - Inside The Game - Golfing World|Robin Sieger||course/temper
+qo-DbfuNv9Q|265|Do You Get Angry With Your Golf?|Linda Candy||course/temper
+gpTiHA_JbBk|837|Golf Swing Thoughts that BRUTALLY Improve Golf Swing Game|Peter Knight||course/freeze
+kmGJ8hJOla0|76|Golf Tip: Teach Yourself|Mark Burke|PGA of Canada pro|course/freeze
+vvug43JL5sU|545|CREATE THE BEST PRE-SHOT ROUTINE|Steve Furlonger|PGA Teaching Professional|course/freeze
+rcHJqrxz1Rg|89|SCGA Swing Tip: Brandon Richardson, PGA - Intentional Pre-Shot Routine|Brandon Richardson|PGA Professional|course/freeze
+dMHxrHOfcR0|291|Best Golf Pre-Shot Routine - Titleist Tips|Dr Mo Pickens|Titleist staff member|course/freeze`;

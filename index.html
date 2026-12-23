@@ -2,226 +2,253 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Golf tip videos: find the fix for your swing</title>
-<meta name="description" content="Slicing, topping, three-putting or blowing up on one hole? Pick what you’re seeing, choose how long you’ve got, and watch a golf coach fix it.">
+<title>Golf tip videos: find the lesson you need</title>
+<meta name="description" content="Slicing, topping, three-putting or blowing up on one hole? Tell us what’s going wrong and watch a golf coach fix it.">
 <meta property="og:title" content="Golf tip videos">
-<meta property="og:description" content="Pick what’s going wrong, choose how long you’ve got, and watch a golf coach fix it.">
+<meta property="og:description" content="Tell us what’s going wrong and watch a golf coach fix it.">
 <meta property="og:url" content="https://www.golftipvideos.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a11);--ink:light-dark(#10241a,#eef5ee);--soft:light-dark(#4b5f53,#a9bdb0);--line:light-dark(#d5dfd7,#28402f);--turf:light-dark(#1c6b3c,#14502d);--turf2:light-dark(#175a32,#0f4125);--flag:#ffd83d;--panel:light-dark(#eef4ee,#13261a)}
+:root{color-scheme:light;--ink:#17211b;--soft:#5c6961;--line:#e1e7e2;--box:#f3f7f4;--green:#137a47;--mint:#e2f3e8;--sand:#fcf1d6}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #7cc79d;outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding-inline:max(18px,4vw)}
 
-.top{background:repeating-linear-gradient(100deg,var(--turf) 0 90px,var(--turf2) 90px 180px);color:#fff;padding-block:26px 28px}
-.top h1{font-size:clamp(34px,6vw,52px);font-weight:700}
-.top p{margin:6px 0 16px;max-width:52ch}
-#q{width:100%;max-width:460px;height:48px;border:0;border-radius:24px;padding:0 20px;font:500 17px Barlow,system-ui,sans-serif;background:#fff;color:#10241a;margin-bottom:16px}
-#q::placeholder{color:#5b6b61}
-#areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#areas button{background:#0003;border:2px solid #ffffff40;border-radius:10px;padding:8px 2px 9px;font-weight:600;font-size:16px;line-height:1.15;text-align:center}
-#areas button:hover{border-color:#fff}
-#areas button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
-#areas svg{display:block;width:44px;height:44px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#areas .b{fill:currentColor;stroke:none}
-#areas .g{opacity:.55}
-@media(min-width:760px){#areas{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media(max-width:460px){#areas button{font-size:14px}}
-#view{display:inline-flex;background:#0004;border-radius:24px;padding:4px;margin:0 0 14px}
-@media(min-width:900px){#q{margin-right:14px}}
-#view button{min-height:44px;padding:4px 18px;border:0;border-radius:20px;background:none;font-weight:600}
-#view button[aria-pressed=true]{background:#fff;color:#10241a}
-#syms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-#syms button{display:flex;flex-direction:column;gap:6px;text-align:left;background:#0003;border:2px solid #ffffff40;border-radius:12px;padding:14px}
-#syms b{font:700 25px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;text-wrap:balance}
-#syms small{font-size:15px;line-height:1.3;opacity:.9}
-#syms button:hover{border-color:#fff}
-#syms button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
-@media(max-width:900px){#syms{grid-template-columns:1fr;gap:8px}#syms button{gap:2px;padding:10px 14px}#syms b{font-size:24px}}
-.top #hand{margin:12px 0 0;font-size:15px}
-.ask{font:600 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:20px 0 10px}
-.top .ask{margin:20px 0 10px;max-width:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:6px 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-weight:500}
-.chips button:hover{border-color:currentColor}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips span{opacity:.7;margin-left:6px;font-variant-numeric:tabular-nums}
-#topics button{border-color:#ffffff66;background:#0003}
-#topics button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
+.logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 2px;padding:0;border:0;background:none;font-weight:700;letter-spacing:-.01em}
+.logo svg{width:22px;height:22px}
 
-.bar{border-bottom:1px solid var(--line);padding-block:14px}
-main{padding-block:26px 48px}
-main h2{font-size:32px;font-weight:700;margin-bottom:16px}
-#list,#next{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;list-style:none;margin:0;padding:0}
-.card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;text-align:left;background:var(--panel);border-radius:12px;overflow:hidden}
-.card:hover strong{text-decoration:underline}
-.pic{position:relative;display:block;aspect-ratio:16/9;background:var(--turf)}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
-.pic b{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff;border-radius:6px;padding:2px 8px;font:700 22px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
-.txt{display:flex;flex-direction:column;gap:8px;padding:12px 16px 16px;flex:1}
-.txt strong{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.txt small{margin-top:auto;font-size:15px;line-height:1.4;color:var(--soft)}
-.txt em{font-style:normal;font-weight:600;color:var(--ink);display:block}
-.go{min-height:48px;padding:6px 22px;border-radius:24px;border:0;background:var(--turf);color:#fff;font-weight:600}
-#none{padding:24px;background:var(--panel);border-radius:12px}#none p{margin-top:0}
-#more{display:block;margin:24px auto 0}
+#home h1{font-size:clamp(34px,8vw,54px);margin:22px 0 22px;max-width:14ch}
+.doors{display:grid;gap:14px}
+.doors button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;height:190px;padding:20px;border:0;border-radius:22px;text-align:left;overflow:hidden}
+.doors button:nth-child(1){background:var(--mint)}
+.doors button:nth-child(2){background:var(--sand)}
+.doors svg{position:absolute;right:0;top:0;height:100%;width:auto}
+.doors b{position:relative;font-size:25px;line-height:1.12;letter-spacing:-.02em;max-width:9ch}
+@media(min-width:760px){.doors{grid-template-columns:1fr 1fr}.doors button{height:270px;padding:28px}.doors b{font-size:32px}}
+#q{width:100%;height:54px;margin:18px 0 0;padding:0 20px;border:1.5px solid var(--line);border-radius:27px;background:#fff;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#6d7971}
 
-footer{background:var(--turf2);color:#fff;padding-block:24px 32px;font-size:15px}
-footer p{margin:0 0 8px;max-width:75ch}footer a{color:#fff}
+.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px max(18px,4vw);margin-inline:calc(-1*max(18px,4vw))}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-size:15px;font-weight:500;white-space:nowrap}
+.strip button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 
-dialog{border:0;padding:0;width:min(1000px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto}
-@media(min-width:760px){dialog{border-radius:14px;max-height:94dvh}}
-dialog::backdrop{background:#000d}
-.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;font-weight:600}
-.dhead button{min-height:44px;padding:0 14px;background:none;border:0;font-weight:600}
-#stage{aspect-ratio:16/9;background:#000;color:#fff}
+#stack .strip:not(:nth-last-child(1 of .strip)) button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d5c35}
+#stack .strip{padding-block:3px}#stack .strip button{min-height:40px}
+@media(min-width:760px){.strip{flex-wrap:wrap;overflow:visible}}
+
+.ask{font-size:clamp(27px,6.4vw,38px);margin:22px 0 16px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.boxes button{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:12px;height:86px;padding:0 18px;border:0;border-radius:18px;background:var(--box);text-align:left}
+.boxes b{display:block;text-wrap:balance;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.boxes small{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:var(--soft)}
+.boxes svg{width:20px;height:20px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.boxes button:hover{background:var(--mint)}.strip button:hover{border-color:var(--green)}.card:hover strong{text-decoration:underline}}
+.link{min-height:48px;margin-top:10px;padding:0;border:0;background:none;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.note{margin:12px 0 0;font-size:15px;color:var(--soft)}
+
+#lens{margin-bottom:18px}
+#lens button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+#lens span{opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
+#list,#next{display:grid;gap:18px;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{display:grid;grid-template-columns:42% 1fr;gap:14px;width:100%;padding:0;border:0;background:none;text-align:left}
+.pic{position:relative;display:block;align-self:start;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--mint)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic b{position:absolute;right:6px;bottom:6px;padding:1px 7px;border-radius:6px;background:#000c;color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.txt strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.txt small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--soft)}
+@media(min-width:760px){#list .card,#next .card{grid-template-columns:1fr;gap:10px}}
+.go{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--green);color:#fff;font-weight:600}
+.go.alt{background:var(--box);color:var(--ink)}
+#more{display:block;margin:26px auto 0}
+main{padding-bottom:56px;min-height:78vh}
+footer{border-top:1px solid var(--line);padding-block:22px 34px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 8px;max-width:78ch}footer a{color:inherit}
+
+dialog{border:0;padding:0;width:min(960px,100vw);max-width:100vw;max-height:100dvh;background:#fff;color:var(--ink);overflow:auto}
+@media(min-width:760px){dialog{border-radius:20px;max-height:94dvh}}
+@media(max-width:759px){dialog{margin:0;height:100dvh}}
+dialog::backdrop{background:#17211bcc}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 18px;font-weight:600}
+.dhead button{min-height:44px;padding:0 14px;border:0;background:none;font-weight:600;color:var(--green)}
+#stage{aspect-ratio:16/9;background:#000}
 #stage iframe{display:block;width:100%;height:100%;border:0}
-#end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:var(--turf)}
-#end p{margin:0;font:600 24px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
-#end .go{background:var(--flag);color:#10241a}
-.under{padding:14px 16px 22px}
-.help{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:18px}
-.help p{margin:0 6px 0 0;font-weight:600}
-.under h2{font-size:24px;margin-bottom:12px}
-#next{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:600px){#next{grid-template-columns:1fr;gap:10px}#next .card{flex-direction:row}#next .pic{width:40%;flex:none;aspect-ratio:auto;min-height:92px}#next .txt{padding:10px 12px;font-size:15px}}
+#end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;background:var(--mint)}
+#end p{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.under{padding:18px 18px 28px}
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:24px}
+.help p{flex:1 0 100%;margin:0;font-weight:600}
+.under h2{font-size:22px;margin-bottom:14px}
+@media(min-width:760px){.help p{flex:none;margin-right:6px}#next{grid-template-columns:repeat(3,1fr)}}
+
+/* Chosen boxes shrink into the strip above; the next set grows in */
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-old(.o),::view-transition-new(.o){height:100%;width:100%;object-fit:none;object-position:left center;overflow:clip;border-radius:18px}
+::view-transition-new(.o):only-child{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-<h1>What’s going wrong?</h1>
-<p>Tell us what you’re seeing and we’ll find you a lesson.</p>
-<input id="q" type="search" placeholder="Or search: three putts, shank, hybrid…" aria-label="Search lessons" autocomplete="off">
-<div id="view" role="group" aria-label="How to browse"><button type="button" data-k="sym">What I’m seeing</button><button type="button" data-k="clubs">By club or shot</button></div>
-<div id="syms" role="group" aria-label="What you’re seeing"></div>
-<div id="areas" role="group" aria-label="Part of your game"></div>
-<div id="step2" hidden><p class="ask" id="ask"></p><div id="topics" class="chips" role="group" aria-label="Problem"></div><p id="hand" hidden>Left and right are for right-handers. Left-handed? Swap them.</p></div>
-</div></header>
-<div class="bar"><div class="in chips" id="lens" role="group" aria-label="Video length"></div></div>
+<header class="in"><button class="logo" id="logo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21V3l11 4.500L8 12" fill="#137a47" stroke="#137a47" stroke-width="2" stroke-linejoin="round"/><path d="M3 21h13" stroke="#17211b" stroke-width="2" stroke-linecap="round"/></svg>Golf tip videos</button></header>
 <main class="in">
-<h2 id="head" aria-live="polite">Lessons</h2>
+<section id="home">
+<h1>Find the golf lesson you need</h1>
+<div class="doors" id="doors">
+<button type="button" data-n="wrong"><svg viewBox="0 0 190 190" aria-hidden="true"><path d="M190 190V122c-46-6-88 8-118 68z" fill="#bfe3cc"/><path d="M118 126V62l24 9-24 9" fill="#137a47" stroke="#137a47" stroke-width="3" stroke-linejoin="round"/><path d="M92 170C62 110 78 44 172 34" fill="none" stroke="#17211b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="173" cy="34" r="9" fill="#fff" stroke="#17211b" stroke-width="3"/></svg><b>By what’s going wrong</b></button>
+<button type="button" data-n="club"><svg viewBox="0 0 190 190" aria-hidden="true"><path d="M190 190v-34H70c-10 10-16 22-18 34z" fill="#f2dda6"/><path d="M178 0l-46 118" stroke="#17211b" stroke-width="6" stroke-linecap="round"/><path d="M136 112c-26-14-58-4-60 22-1 20 24 24 60 22z" fill="#17211b"/><circle cx="160" cy="143" r="12" fill="#fff" stroke="#17211b" stroke-width="3"/></svg><b>By club or shot</b></button>
+</div>
+<input id="q" type="search" placeholder="Or search, like “three putts”" aria-label="Search lessons" autocomplete="off">
+</section>
+<div id="stack"></div>
+<section id="results" hidden>
+<h2 class="ask" id="head" aria-live="polite"></h2>
+<div id="lens" class="strip" role="group" aria-label="Video length"></div>
 <ul id="list"></ul>
-<button id="more" class="go" type="button" hidden>Show more lessons</button>
-<div id="none" hidden><p>Nothing matches that yet.</p><button id="any" class="go" type="button">Show every length</button></div>
+<button id="more" class="go alt" type="button" hidden>Show more</button>
+<div id="none" hidden><p>Nothing here yet.</p><button id="any" class="go" type="button">Show every length</button></div>
+</section>
 </main>
 <footer><div class="in">
-<p>Coaches’ credentials are as given in each video’s own title or listing. Where none is shown, we only have the coach’s name.</p>
+<p>Coaches’ credentials are as given in each video’s own title or listing. Where none is shown, we only have the name.</p>
 <p>Privacy: this site has no accounts, cookies or tracking of its own. Videos are hosted and played by YouTube and belong to their creators; playing one is covered by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.</p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><span id="dt"></span><button id="shut" type="button">Close</button></div>
 <div id="stage"></div>
 <div class="under">
-<div class="help"><p id="hq">Did this help?</p><button id="yes" class="go" type="button">Yes</button><button id="no" class="go" type="button">No, try another</button></div>
+<div class="help"><p id="hq">Did this help?</p><button id="no" class="go" type="button">No, try another</button><button id="yes" class="go alt" type="button">Yes</button></div>
 <h2>Up next</h2><ul id="next"></ul>
 </div>
 </dialog>
-<script src="lessons.js?v=2"></script>
+<script src="lessons.js?v=3"></script>
 <script>
 {
-const flag='<path class="g" d="M46 20V8l8 3-8 3"/>';
-const A=[
-['putting','Putting','<ellipse class="b" cx="42" cy="16" rx="9" ry="4.500"/><circle class="b" cx="14" cy="50" r="5"/><path d="M19 44C28 36 30 28 38 22" stroke-dasharray="4 6"/>','What’s wrong with the putting?',
- [['lag','Lag putting & three-putts'],['short','Short putts'],['greens','Reading greens'],['drills','Stroke & putting drills'],['confidence','Confidence'],['yips','Yips']]],
-['chipping','Chipping & pitching',flag+'<circle class="b" cx="10" cy="52" r="5"/><path d="M13 44C18 18 36 12 46 30" stroke-dasharray="4 6"/><path d="M4 59h54"/>','What’s wrong around the green?',
- [['basics','Chipping basics'],['duffs','Duffed & thinned chips'],['distance','Pitching & distance control'],['flop','High, soft shots'],['spin','Backspin & stopping it'],['yips','Chipping yips']]],
-['bunkers','Bunkers','<path d="M4 46c4 14 52 14 56 0-10-6-16 2-28 0S14 40 4 46z"/><circle class="b" cx="28" cy="50" r="4"/><path d="M29 38C32 16 44 8 56 14" stroke-dasharray="4 6"/>','What kind of bunker trouble?',
- [['greenside','Getting out, greenside'],['plugged','Plugged & buried'],['fairway','Fairway bunkers']]],
-['irons','Irons','<path d="M44 4L26 42"/><path d="M26 42c-8 0-16 4-18 12 10 4 20 0 24-10z"/><circle class="b" cx="46" cy="52" r="5"/>','What’s happening with the irons?',
- [['strike','Solid striking'],['fat','Hitting it fat'],['topped','Topping it'],['shanks','Shanks & heel strikes'],['toe','Off the toe'],['gaps','Distance gaps'],['high','Too high & weak'],['low','Too low']]],
-['woods','Woods & hybrids','<path d="M48 4L30 42"/><path d="M31 41c-10-4-23 0-23 9 0 6 9 6 24 5z"/><circle class="b" cx="46" cy="52" r="5"/>','What’s happening with the woods?',
- [['fairway','Fairway woods'],['hybrids','Hybrids'],['topping','Topping them']]],
-['driver','Driver','<path d="M50 4L34 38"/><path d="M35 36C22 28 4 34 4 47c0 10 16 9 31 7z"/><circle class="b" cx="48" cy="42" r="5"/><path d="M48 48v12"/>','What’s the driver doing?',
- [['slice','Slicing it'],['hook','Hooking it'],['straight','Hitting it straight'],['distance','More distance'],['popups','Pop-ups & skying']]],
-['swing','Full swing','<path d="M12 50A26 26 0 1 1 52 50"/><path d="M52 50l1-10M52 50l-10-1"/><path d="M32 34L18 18"/><circle class="b" cx="32" cy="34" r="4"/>','What’s wrong with the swing?',
- [['slice','Slice'],['hook','Hook'],['pull','Pulls'],['push','Pushes'],['twoway','Two-way miss'],['overtop','Over the top'],['early','Early extension'],['weight','Weight shift & hips'],['timing','Timing & tempo'],['inconsistent','Inconsistency'],['setup','Grip, setup & aim']]],
-['course','On the course','<path d="M4 56C16 34 28 34 36 44S52 50 60 38"/><path d="M26 36V8l14 6-14 6"/>','What’s tricky out there?',
- [['lies','Slopes, rough & awkward lies'],['nerves','Nerves & first tee'],['strategy','Course management'],['badhole','Bouncing back'],['freeze','Freezing over the ball'],['backnine','Back nine']]]];
-// What the golfer notices. Each problem lists the area/problem tags it draws from.
-const S=[
-['direction','It won’t go straight','Slices, hooks, pulls and pushes','Where does the ball go?',
- [['slice','Curves right (slice)','swing/slice driver/slice'],['hook','Curves left (hook)','swing/hook driver/hook'],['pull','Straight left (pull)','swing/pull'],['push','Straight right (push)','swing/push'],['either','Could go either way','swing/twoway']]],
-['contact','I’m not hitting it clean','Fat, thin, shanked or off the toe','What does the strike feel like?',
- [['ground','Ground first (fat)','irons/fat'],['thin','Thin or topped','irons/topped woods/topping'],['shank','Off the heel & shanks','irons/shanks'],['toe','Off the toe','irons/toe'],['popup','Popping it up','driver/popups']]],
-['length','I’m coming up short','Short drives, random iron distances','What’s happening to the distance?',
- [['tee','Short off the tee','driver/distance'],['irons','Random iron distances','irons/gaps irons/strike'],['high','High and weak','irons/high'],['low','Low bullets','irons/low']]],
-['green','I waste shots near the green','Putts, chips and bunkers','Where do the shots go?',
- [['pace','Putts way short or long','putting/lag'],['tiddlers','Missing short putts','putting/short'],['chips','Duffed & thinned chips','chipping/duffs'],['sand','Stuck in bunkers','bunkers/greenside bunkers/plugged'],['hold','Ball won’t stop on the green','chipping/spin chipping/flop']]],
-['score','One bad hole ruins my card','Penalties, nerves and blow-ups','How does the round go wrong?',
- [['penalties','Penalty shots off the tee','course/strategy driver/straight'],['spiral','One bad hole becomes two','course/badhole'],['freeze','Freezing & yips','course/freeze course/nerves putting/yips chipping/yips'],['back-nine','Falling apart on the back nine','course/backnine']]]];
+// The drill-down. [key, title, subtitle, question for the next layer, children] or [key, title, tags]
+const mental=[['nerves','First-tee nerves','course/nerves'],['spiral','One bad hole becomes two','course/badhole'],['temper','I lose my temper','course/temper'],['freeze','I freeze or overthink it','course/freeze'],['range','Good on the range, not the course','course/range'],['decisions','Penalties and bad decisions','course/strategy'],['back','I fall apart on the back nine','course/backnine']];
+const TREE=[
+['wrong','What’s going wrong','','What’s going wrong?',[
+ ['direction','It won’t go straight','Slices, hooks, pulls and pushes','Where does the ball go?',[
+  ['slice','Curves right (slice)','swing/slice driver/slice'],['hook','Curves left (hook)','swing/hook driver/hook'],['pull','Straight left (pull)','swing/pull'],['push','Straight right (push)','swing/push'],['either','Could go either way','swing/twoway']]],
+ ['contact','I’m not hitting it clean','Fat, thin, shanked or off the toe','What does the strike feel like?',[
+  ['fat','Ground first (fat)','irons/fat'],['thin','Thin or topped','irons/topped woods/topping'],['shank','Off the heel or shanked','irons/shanks'],['toe','Off the toe','irons/toe'],['popup','Popping it up','driver/popups']]],
+ ['length','I’m coming up short','Short drives, random distances','What’s happening to the distance?',[
+  ['tee','Short off the tee','driver/distance'],['irons','Random iron distances','irons/gaps irons/strike'],['high','High and weak','irons/high'],['low','Low bullets','irons/low']]],
+ ['green','I waste shots around the green','Chipping, putting and bunkers','Which part?',[
+  ['chipping','Chipping','Duffs, thins and yips','What happens to the chip?',[
+   ['duff','I duff it','chipping/duff'],['thin','I thin it','chipping/thin'],['yips','Yips','chipping/yips'],['choice','Not sure which shot to play','chipping/choice'],['stop','It won’t stop on the green','chipping/spin chipping/flop']]],
+  ['putting','Putting','Long, short, yips and reads','What’s the trouble?',[
+   ['long','Long putts','putting/lag'],['short','Short putts','putting/short'],['yips','Yips','putting/yips'],['read','Reading the green','putting/greens']]],
+  ['bunkers','Bunkers','Stuck in, or flying out','What happens in the sand?',[
+   ['out','I can’t get it out','bunkers/out'],['far','I hit it too far','bunkers/far'],['how','I don’t know how to play them','bunkers/greenside bunkers/plugged bunkers/fairway']]]]],
+ ['mental','Blow-ups and the mental side','Nerves, temper and bad holes','What gets to you?',mental]]],
+['club','By club or shot','','Which club or shot?',[
+ ['driver','Driver','Off the tee','What’s the driver doing?',[
+  ['slice','Slicing it','driver/slice'],['hook','Hooking it','driver/hook'],['straight','Hitting it straight','driver/straight'],['distance','More distance','driver/distance'],['popups','Popping it up','driver/popups']]],
+ ['woods','Woods and hybrids','Off the fairway or tee','Which one?',[
+  ['fairway','Fairway woods','woods/fairway'],['hybrids','Hybrids','woods/hybrids'],['topping','Topping them','woods/topping']]],
+ ['irons','Irons','Strike, height and distance','What’s wrong with the irons?',[
+  ['strike','Solid striking','irons/strike'],['fat','Hitting it fat','irons/fat'],['topped','Topping it','irons/topped'],['shanks','Heel strikes and shanks','irons/shanks'],['toe','Off the toe','irons/toe'],['gaps','Distance gaps','irons/gaps'],['high','Too high and weak','irons/high'],['low','Too low','irons/low']]],
+ ['chip','Chipping and pitching','Around the green','What do you want to work on?',[
+  ['basics','Chipping basics','chipping/basics'],['mishits','Duffs and thins','chipping/duff chipping/thin'],['choice','Which shot to play','chipping/choice'],['distance','Pitching distances','chipping/distance'],['high','High, soft shots','chipping/flop'],['spin','Backspin','chipping/spin'],['yips','Yips','chipping/yips']]],
+ ['sand','Bunkers','Greenside, plugged, fairway','Which bunker shot?',[
+  ['greenside','Greenside','bunkers/greenside'],['plugged','Plugged and buried','bunkers/plugged'],['fairway','Fairway bunkers','bunkers/fairway']]],
+ ['putt','Putting','On the green','What do you want to work on?',[
+  ['long','Long putts','putting/lag'],['short','Short putts','putting/short'],['read','Reading the green','putting/greens'],['drills','Stroke and drills','putting/drills'],['confidence','Confidence','putting/confidence'],['yips','Yips','putting/yips']]],
+ ['swing','Full swing','Shape, faults, rhythm and setup','Which part of the swing?',[
+  ['shape','Ball flight','Slice, hook, pull and push','Where does it go?',[
+   ['slice','Slice','swing/slice'],['hook','Hook','swing/hook'],['pull','Pull','swing/pull'],['push','Push','swing/push'],['either','Two-way miss','swing/twoway']]],
+  ['faults','Swing faults','Over the top, early extension','Which fault?',[
+   ['top','Over the top','swing/overtop'],['early','Early extension','swing/early'],['weight','Weight shift and hips','swing/weight']]],
+  ['tempo','Timing and tempo','swing/timing'],['consistent','Inconsistency','swing/inconsistent'],['setup','Grip, setup and aim','swing/setup']]],
+ ['course','On the course','Awkward lies and strategy','What’s tricky out there?',[
+  ['lies','Slopes and awkward lies','course/lies'],['plan','Course management','course/strategy'],['head','The mental side','Nerves, temper and bad holes','What gets to you?',mental]]]]]];
+const N={},V=[];
+const grow=(a,up)=>{const n={k:a[0],t:a[1],up,id:up&&up.up?up.id+'-'+a[0]:a[0]};
+ if(a.length===3)n.tags=new Set(a[2].split(' '));else{n.s=a[2];n.q=a[3];n.kids=a[4].map(c=>grow(c,n));n.tags=new Set(n.kids.flatMap(c=>[...c.tags]))}
+ if(N[n.id])throw Error('duplicate '+n.id);N[n.id]=n;return n};
+const ROOTS=TREE.map(a=>grow(a,null));
+const label={};for(const n of Object.values(N))if(!n.kids)for(const g of n.tags)label[g]=(label[g]||'')+' '+n.t+' '+n.up.t;
+const norm=s=>s.toLowerCase().replace(/[-‘’'“”]/g,' ');
+for(const r of LESSONS.split('\n')){const [id,s,t,c,k,p]=r.split('|'),P=p.split(' ');V.push({id,s:+s,t,c,k,P,x:norm(t+' '+c+' '+P.map(z=>z.replace('/',' ')+' '+(label[z]||'')).join(' '))})}
 const L=[['','Any length',-1,1e9],['under-3','0–3 min',-1,180],['3-to-6','3–6 min',180,360],['6-to-10','6–10 min',360,600],['over-10','Over 10 min',600,1e9]];
-const name={};for(const a of A)for(const t of a[4]){t[2]=a[0]+'/'+t[0];name[t[2]]=a[1]+' '+t[1]}
-for(const a of S)for(const t of a[4])for(const g of t[2].split(' '))name[g]+=' '+t[1];
-for(const a of S.concat(A)){a.tags=t=>new Set(a[4].filter(x=>!t||x[0]===t).flatMap(x=>x[2].split(' ')))}
-const V=LESSONS.split('\n').map(r=>{const [id,s,t,c,k,p]=r.split('|'),P=p.split(' ');return{id,s:+s,t,c,k,P,x:(t+' '+c+' '+P.map(z=>name[z]).join(' ')).toLowerCase().replace(/[-‘’']/g,' ')}});
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let area='',topic='',ln='',shown=24,view='sym';
-const G=S.concat(A),row=()=>G.find(a=>a[0]===area);
-const read=()=>{let h=location.hash.slice(1);area=topic=ln='';shown=24;view='sym';
- if(h==='clubs'||h.startsWith('clubs-')){view='clubs';h=h.slice(6)}
- const a=G.find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(a){area=a[0];view=A.includes(a)?'clubs':'sym';h=h.slice(a[0].length+1);const t=a[4].find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(t){topic=t[0];h=h.slice(t[0].length+1)}}
- if(L.some(x=>x[0]===h))ln=h};
-const save=()=>{shown=24;history.pushState(null,'','#'+[area||(view==='clubs'?'clubs':''),topic,ln].filter(Boolean).join('-'));draw()};
-const words=()=>$('q').value.toLowerCase().replace(/[-‘’']/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,''):w).map(w=>w==='3'?'three':w);
+let cur=null,all=false,ln='',shown=18;
+const read=()=>{let h=location.hash.slice(1);cur=null;all=false;ln='';shown=18;
+ for(const l of L)if(l[0]&&h.endsWith('--'+l[0])){ln=l[0];h=h.slice(0,-l[0].length-2)}
+ if(h.endsWith('--all')){all=true;h=h.slice(0,-5)}
+ cur=N[h]||null};
+const url=()=>'#'+(cur?cur.id+(all?'--all':'')+(ln?'--'+ln:''):'');
+const words=()=>norm($('q').value).split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,''):w).map(w=>w==='3'?'three':w);
 const hit=(v,w)=>w.every(z=>v.x.includes(z)||(z==='three'&&/\b3\b/.test(v.x)));
 const fits=(v,l)=>v.s>l[2]&&v.s<=l[3];
-const inA=(v,a,t)=>{const g=G.find(x=>x[0]===a).tags(t);return v.P.some(p=>g.has(p))};
+const of=n=>V.filter(v=>v.P.some(p=>n.tags.has(p)));
 const dur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const card=v=>`<li><button type="button" class="card" data-id="${v.id}"><span class="pic"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${dur(v.s)}</b></span><span class="txt"><strong>${esc(v.t)}</strong><small><em>${esc(v.c)}</em>${esc(v.k)}</small></span></button></li>`;
-const base=()=>{const w=words();return V.filter(v=>(!area||inA(v,area,topic))&&hit(v,w))};
-const result=()=>base().filter(v=>fits(v,L.find(l=>l[0]===ln))).sort((a,b)=>a.s-b.s);
-$('areas').innerHTML=A.map(a=>`<button type="button" data-k="${a[0]}"><svg viewBox="0 0 64 64" aria-hidden="true">${a[2]}</svg>${esc(a[1])}</button>`).join('');
-$('syms').innerHTML=S.map(a=>`<button type="button" data-k="${a[0]}"><b>${a[1]}</b><small>${a[2]}</small></button>`).join('');
+const card=v=>`<li><button type="button" class="card" data-id="${v.id}"><span class="pic"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${dur(v.s)}</b></span><span class="txt"><strong>${esc(v.t)}</strong><small>${esc(v.c)}${v.k?'<br>'+esc(v.k):''}</small></span></button></li>`;
+const vt=n=>`style="view-transition-name:n-${n.id};view-transition-class:o"`;
+const strip=(kids,on)=>`<div class="strip" role="group">${kids.map(n=>`<button type="button" data-n="${n.id}" aria-pressed="${n===on}" ${vt(n)}>${esc(n.t)}</button>`).join('')}</div>`;
+const count=n=>{const c=of(n).length;return c+(c===1?' video':' videos')};
+const box=n=>`<button type="button" data-n="${n.id}" ${vt(n)}><span><b>${esc(n.t)}</b><small>${esc(n.s||count(n))}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+const pool=()=>cur?of(cur):V.filter(v=>hit(v,words()));
 const draw=()=>{
- for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.k===view);
- for(const b of $('syms').children)b.setAttribute('aria-pressed',b.dataset.k===area);
- $('syms').hidden=view!=='sym';$('areas').hidden=view!=='clubs';$('hand').hidden=area!=='direction';
- const a=row(),w=words(),B=base(),R=result();
- for(const b of $('areas').children)b.setAttribute('aria-pressed',b.dataset.k===area);
- $('step2').hidden=!a;
- if(a){$('ask').textContent=a[3];$('topics').innerHTML=[['','All']].concat(a[4]).map(t=>`<button type="button" data-k="${t[0]}" aria-pressed="${t[0]===topic}">${esc(t[1])}<span>${V.filter(v=>inA(v,area,t[0])&&hit(v,w)).length}</span></button>`).join('')}
- $('lens').innerHTML=L.map(l=>`<button type="button" data-k="${l[0]}" aria-pressed="${l[0]===ln}">${l[1]}<span>${B.filter(v=>fits(v,l)).length}</span></button>`).join('');
- const T=a?(topic?a[4].find(t=>t[0]===topic)[1]:a[1]):(w.length?'Search':'All lessons');
- $('head').textContent=T+': '+R.length+(R.length===1?' video':' videos');
+ const path=[];for(let n=cur;n;n=n.up)path.unshift(n);
+ const leaf=cur&&(!cur.kids||all),search=!cur&&words().length>0;
+ $('home').hidden=!!cur;$('doors').hidden=search;
+ $('doors').querySelectorAll('button').forEach(b=>{b.style.viewTransitionName=cur?'none':'n-'+b.dataset.n;b.style.viewTransitionClass='o'});
+ let h=path.map(n=>strip(n.up?n.up.kids:ROOTS,n)).join('');
+ if(cur&&cur.kids)h+=all?strip(cur.kids,null):`<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`;
+ $('stack').innerHTML=h;
+ $('stack').querySelectorAll('.strip').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');if(b)s.scrollLeft=b.offsetLeft-s.offsetLeft-(s.clientWidth-b.offsetWidth)/2});
+ $('results').hidden=!(leaf||search);if(leaf||search)list()};
+const list=()=>{const B=pool(),R=B.filter(v=>fits(v,L.find(l=>l[0]===ln))).sort((a,b)=>a.s-b.s);
+ $('head').textContent=cur?cur.t:R.length+(R.length===1?' video':' videos');
+ $('lens').innerHTML=L.map(l=>`<button type="button" data-l="${l[0]}" aria-pressed="${l[0]===ln}">${l[1]}<span>${B.filter(v=>fits(v,l)).length}</span></button>`).join('');
  $('list').innerHTML=R.slice(0,shown).map(card).join('');
- $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;
- $('any').textContent=ln?'Show every length':'Clear search'};
-const tap=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;f(b.dataset.k);save();document.querySelector(`#${id} [data-k="${b.dataset.k}"]`)?.focus({preventScroll:true})});
-for(const i of['areas','syms'])tap(i,k=>{area=area===k?'':k;topic='';if(area&&innerWidth<760)setTimeout(()=>$('ask').scrollIntoView({block:'start'}),0)});tap('view',k=>{view=k;area=topic=''});tap('topics',k=>{topic=k;if(innerWidth<760)setTimeout(()=>$('lens').parentNode.scrollIntoView({block:'start'}),0)});tap('lens',k=>ln=k);
-$('q').oninput=()=>{if(area){area=topic='';history.replaceState(null,'','#'+[view==='clubs'?'clubs':'',ln].filter(Boolean).join('-'))}shown=24;draw()};
-$('more').onclick=()=>{shown+=24;draw()};
-$('any').onclick=()=>{if(ln)ln='';else $('q').value='';save()};
-addEventListener('hashchange',()=>{read();draw()});addEventListener('popstate',()=>{read();draw()});
+ $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;$('any').hidden=!ln};
+const move=f=>{const go=()=>{f();draw();scrollTo(0,0)};
+ if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{})}else go()};
+const to=(n,a)=>move(()=>{cur=n;all=!!a;ln='';shown=18;$('q').value='';history.pushState(null,'',url())});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.n){const n=N[b.dataset.n];if(n!==cur||all)to(n)}
+ else if(b.dataset.all)to(cur,true)
+ else if(b.dataset.l!==undefined){ln=b.dataset.l;shown=18;history.replaceState(null,'',cur?url():location.href);const x=$('lens').scrollLeft;list();$('lens').scrollLeft=x;$('lens').querySelector(`[data-l="${ln}"]`).focus({preventScroll:true})}
+ else if(b.dataset.id)play(b.dataset.id)});
+$('logo').onclick=()=>to(null);
+$('q').oninput=()=>{ln='';shown=18;draw()};
+$('more').onclick=()=>{shown+=18;list()};
+$('any').onclick=()=>{ln='';list()};
+const back=()=>{read();draw();scrollTo(0,0)};addEventListener('popstate',back);
 
 // Player: stays on the page, offers the next lesson at the end
-let api,player,cur,queue=[];const seen=new Set();
+let api,player,now,queue=[];const seen=new Set();
 const ready=()=>api||=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s)});
-const pick=v=>{const near=x=>x.P.some(p=>v.P.includes(p))?2:x.P.some(p=>v.P.some(q=>q.split('/')[0]===p.split('/')[0]))?1:0;
- const here=area&&topic?row().tags(topic):null,at=x=>here&&x.P.some(p=>here.has(p))?1:0;
+const pick=v=>{const near=x=>x.P.some(p=>v.P.includes(p))?2:x.P.some(p=>v.P.some(q=>q.split('/')[0]===p.split('/')[0]))?1:0,at=x=>cur&&x.P.some(p=>cur.tags.has(p))?1:0;
  return V.filter(x=>x!==v&&!seen.has(x.id)&&near(x)).sort((a,b)=>at(b)-at(a)||near(b)-near(a)||Math.abs(a.s-v.s)-Math.abs(b.s-v.s)).slice(0,3)};
 const stop=()=>{try{player?.destroy()}catch(e){}player=null;$('stage').innerHTML=''};
-const finish=msg=>{stop();const n=queue[0];$('stage').innerHTML=`<div id="end"><p>${msg}</p>${n?`<button type="button" class="go" data-id="${n.id}">Next: ${esc(n.c)}, ${dur(n.s)}</button>`:''}<button type="button" class="go" data-id="${cur.id}">Watch again</button></div>`};
-const play=async id=>{const v=cur=V.find(x=>x.id===id);seen.add(id);queue=pick(v);stop();
+const finish=msg=>{stop();const n=queue[0];$('stage').innerHTML=`<div id="end"><p>${msg}</p>${n?`<button type="button" class="go" data-id="${n.id}">Next: ${esc(n.c)}, ${dur(n.s)}</button>`:''}<button type="button" class="go alt" data-id="${now.id}">Watch again</button></div>`};
+const play=async id=>{const v=now=V.find(x=>x.id===id);seen.add(id);queue=pick(v);stop();
  $('dt').textContent=v.c;$('hq').textContent='Did this help?';$('yes').hidden=false;$('no').hidden=!queue.length;$('next').innerHTML=queue.map(card).join('');
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
- try{await ready()}catch(e){api=null;return finish('The video player didn’t load. Check your connection.')}
- if(cur!==v||!$('dlg').open)return;
+ try{await ready()}catch(e){api=null;return finish('The player didn’t load. Check your connection.')}
+ if(now!==v||!$('dlg').open)return;
  $('stage').innerHTML='<div id="yt"></div>';
- player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0&&cur===v)finish('Finished. Ready for another?')},onError:()=>{if(cur===v)finish('This video isn’t available any more.')}}})};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)play(b.dataset.id)});
+ player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0&&now===v)finish('Ready for another?')},onError:()=>{if(now===v)finish('This video isn’t available any more.')}}})};
 $('yes').onclick=()=>{$('hq').textContent='Great. Now go and hit a few.';$('yes').hidden=true};
 $('no').onclick=()=>{if(queue[0])play(queue[0].id)};
 $('shut').onclick=()=>$('dlg').close();
-$('dlg').addEventListener('close',()=>{cur=null;stop()});
-read();draw();
+$('dlg').addEventListener('close',()=>{now=null;stop()});
+window.__tree=N;read();draw();
 }
 </script>
 </body>
