@@ -1,4 +1,5 @@
 # Golf tip videos
 
-Golf lessons from credited coaches, filtered by swing problem and video length.
-The video list is the RAW block in index.html.
+Golf lessons filtered by area, problem and length. Live at https://www.golftipvideos.com
+
+The video list is lessons.js, one lesson per line.

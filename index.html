@@ -2,189 +2,193 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Golf tip videos</title>
-<meta name="claude:search" content="A golf lesson video finder. Pick a swing problem such as slice, hook, fat shots or the yips, choose how long a video you want, and get a list of lessons from credited golf coaches. Fairway-green page with a drawn ball flight for each problem. Also: golf tips library, golf fault fixer.">
+<title>Golf tip videos: find the fix for your swing</title>
+<meta name="description" content="Pick what’s going wrong, from three-putts to a sliced driver, choose how long you’ve got, and watch a golf coach fix it.">
+<meta property="og:title" content="Golf tip videos">
+<meta property="og:description" content="Pick what’s going wrong, choose how long you’ve got, and watch a golf coach fix it.">
+<meta property="og:url" content="https://www.golftipvideos.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a11);--ink:light-dark(#10241a,#eef5ee);--soft:light-dark(#4b5f53,#a9bdb0);--line:light-dark(#d5dfd7,#28402f);--turf:light-dark(#1c6b3c,#14502d);--turf2:light-dark(#175a32,#0f4125);--flag:#ffd83d;--panel:light-dark(#eef4ee,#13261a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:repeating-linear-gradient(100deg,var(--turf) 0 90px,var(--turf2) 90px 180px);color:#fff;padding-block:26px 28px}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.top p{margin:6px 0 16px;max-width:52ch}
+#q{width:100%;max-width:460px;height:48px;border:0;border-radius:24px;padding:0 20px;font:500 17px Barlow,system-ui,sans-serif;background:#fff;color:#10241a;margin-bottom:16px}
+#q::placeholder{color:#5b6b61}
+#areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#areas button{background:#0003;border:2px solid #ffffff40;border-radius:10px;padding:8px 2px 9px;font-weight:600;font-size:16px;line-height:1.15;text-align:center}
+#areas button:hover{border-color:#fff}
+#areas button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
+#areas svg{display:block;width:44px;height:44px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#areas .b{fill:currentColor;stroke:none}
+#areas .g{opacity:.55}
+@media(min-width:760px){#areas{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:460px){#areas button{font-size:14px}}
+.ask{font:600 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin:20px 0 10px}
+.top .ask{margin:20px 0 10px;max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-weight:500}
+.chips button:hover{border-color:currentColor}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips span{opacity:.7;margin-left:6px;font-variant-numeric:tabular-nums}
+#topics button{border-color:#ffffff66;background:#0003}
+#topics button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
+
+.bar{border-bottom:1px solid var(--line);padding-block:14px}
+main{padding-block:26px 48px}
+main h2{font-size:32px;font-weight:700;margin-bottom:16px}
+#list,#next{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;text-align:left;background:var(--panel);border-radius:12px;overflow:hidden}
+.card:hover strong{text-decoration:underline}
+.pic{position:relative;display:block;aspect-ratio:16/9;background:var(--turf)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic b{position:absolute;left:10px;bottom:10px;background:#000c;color:#fff;border-radius:6px;padding:2px 8px;font:700 22px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.txt{display:flex;flex-direction:column;gap:8px;padding:12px 16px 16px;flex:1}
+.txt strong{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.txt small{margin-top:auto;font-size:15px;line-height:1.4;color:var(--soft)}
+.txt em{font-style:normal;font-weight:600;color:var(--ink);display:block}
+.go{min-height:48px;padding:6px 22px;border-radius:24px;border:0;background:var(--turf);color:#fff;font-weight:600}
+#none{padding:24px;background:var(--panel);border-radius:12px}#none p{margin-top:0}
+#more{display:block;margin:24px auto 0}
+
+footer{background:var(--turf2);color:#fff;padding-block:24px 32px;font-size:15px}
+footer p{margin:0 0 8px;max-width:75ch}footer a{color:#fff}
+
+dialog{border:0;padding:0;width:min(1000px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto}
+@media(min-width:760px){dialog{border-radius:14px;max-height:94dvh}}
+dialog::backdrop{background:#000d}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;font-weight:600}
+.dhead button{min-height:44px;padding:0 14px;background:none;border:0;font-weight:600}
+#stage{aspect-ratio:16/9;background:#000;color:#fff}
+#stage iframe{display:block;width:100%;height:100%;border:0}
+#end{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:var(--turf)}
+#end p{margin:0;font:600 24px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+#end .go{background:var(--flag);color:#10241a}
+.under{padding:14px 16px 22px}
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:18px}
+.help p{margin:0 6px 0 0;font-weight:600}
+.under h2{font-size:24px;margin-bottom:12px}
+#next{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){#next{grid-template-columns:1fr;gap:10px}#next .card{flex-direction:row}#next .pic{width:40%;flex:none;aspect-ratio:auto;min-height:92px}#next .txt{padding:10px 12px;font-size:15px}}
 </style>
 </head>
 <body>
-<style>
-.top{background:repeating-linear-gradient(100deg,var(--turf) 0 90px,var(--turf2) 90px 180px);color:#fff;padding-block:28px 32px}
-.top h1{font-size:clamp(34px,6vw,52px);font-weight:700}
-.top p{margin:6px 0 20px;max-width:52ch}
-#probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-#probs button{background:#0003;border:2px solid #ffffff40;border-radius:10px;padding:6px 2px 8px;font-weight:600;font-size:15px;line-height:1.15;text-align:center}
-#probs button:hover{border-color:#fff}
-#probs button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:#10241a}
-#probs svg{display:block;width:45px;height:48px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#probs .b{fill:currentColor;stroke:none}
-#probs .g{opacity:.55}
-</style>
 <header class="top"><div class="in">
-<h1>What’s going wrong?</h1>
-<p>Pick your problem and how long you’ve got. Every lesson is from a credited golf coach.</p>
-<div id="probs" role="group" aria-label="Swing problem"></div>
+<h1>What do you want to fix?</h1>
+<p>Pick the part of your game, then the problem, then how long you’ve got.</p>
+<input id="q" type="search" placeholder="Or search: three putts, shank, hybrid…" aria-label="Search lessons" autocomplete="off">
+<div id="areas" role="group" aria-label="Part of your game"></div>
+<div id="step2" hidden><p class="ask" id="ask"></p><div id="topics" class="chips" role="group" aria-label="Problem"></div></div>
 </div></header>
-
-<style>
-.bar{border-bottom:1px solid var(--line);padding-block:14px}
-#lens{display:flex;flex-wrap:wrap;gap:8px}
-#lens button{min-height:44px;padding:6px 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-weight:500}
-#lens button:hover{border-color:var(--ink)}
-#lens button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#lens span{opacity:.7;margin-left:5px;font-variant-numeric:tabular-nums}
-main{padding-block:26px 48px}
-main h2{font-size:32px;font-weight:700;margin-bottom:16px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;list-style:none;margin:0;padding:0}
-#list a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;background:var(--panel);border-radius:12px;overflow:hidden}
-#list a:hover h3{text-decoration:underline}
-.shot{position:relative;display:flex;align-items:center;justify-content:space-between;background:var(--turf);color:#fff;padding:12px 16px;font:700 38px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
-.shot i{width:44px;height:44px;border-radius:50%;background:var(--flag);display:grid;place-items:center}
-.shot i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#10241a;margin-left:4px}
-.shot.pic{aspect-ratio:16/9;background-size:cover;background-position:center;align-items:end}
-.shot.pic b{background:#000b;border-radius:6px;padding:3px 8px;font-size:24px}
-.txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.txt h3{font:600 18px/1.3 Barlow,system-ui,sans-serif;overflow-wrap:anywhere}
-.txt p{margin:auto 0 0;font-size:15px;line-height:1.4;color:var(--soft)}.txt p b{color:var(--ink);display:block;font-weight:600;font-size:16px}
-#none{padding:24px;background:var(--panel);border-radius:12px}
-#none button{min-height:44px;padding:6px 18px;border-radius:22px;border:0;background:var(--turf);color:#fff;font-weight:600}
-</style>
-<div class="bar"><div class="in" id="lens" role="group" aria-label="Video length"></div></div>
+<div class="bar"><div class="in chips" id="lens" role="group" aria-label="Video length"></div></div>
 <main class="in">
 <h2 id="head" aria-live="polite">Lessons</h2>
 <ul id="list"></ul>
-<div id="none" hidden><p style="margin-top:0">Nothing that length for this one yet.</p><button id="any" type="button">Show every length</button></div>
+<button id="more" class="go" type="button" hidden>Show more lessons</button>
+<div id="none" hidden><p>Nothing matches that yet.</p><button id="any" class="go" type="button">Show every length</button></div>
 </main>
-
-<style>
-footer{background:var(--turf2);color:#fff;padding-block:24px 32px;font-size:15px}
-footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff}
-dialog{border:0;padding:0;width:min(960px,94vw);background:#000;color:#fff;border-radius:12px;overflow:hidden}
-dialog::backdrop{background:#000c}
-dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-dialog button{display:block;margin-left:auto;min-height:44px;padding:0 18px;background:none;border:0;color:#fff;font-weight:600}
-</style>
 <footer><div class="in">
-<p id="pre">Private preview. Videos open on YouTube here; on the real site they play on the page. This starter list was shortlisted from titles and descriptions and still needs watching.</p>
-<p>Coaching credentials are as stated in each video’s own title or description. Videos belong to their creators and are hosted by YouTube. <a href="https://www.youtube.com/t/terms">YouTube terms</a> · <a href="https://policies.google.com/privacy">Google privacy policy</a></p>
+<p>Coaches’ credentials are as given in each video’s own title or listing. Where none is shown, we only have the coach’s name.</p>
+<p>Privacy: this site has no accounts, cookies or tracking of its own. Videos are hosted and played by YouTube and belong to their creators; playing one is covered by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.</p>
 </div></footer>
-<dialog id="dlg" aria-label="Video player"><button id="shut" type="button">Close</button><div id="play"></div></dialog>
-
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><span id="dt"></span><button id="shut" type="button">Close</button></div>
+<div id="stage"></div>
+<div class="under">
+<div class="help"><p id="hq">Did this help?</p><button id="yes" class="go" type="button">Yes</button><button id="no" class="go" type="button">No, try another</button></div>
+<h2>Up next</h2><ul id="next"></ul>
+</div>
+</dialog>
+<script src="lessons.js?v=1"></script>
 <script>
 {
-const ball='<circle class="b" cx="30" cy="57" r="4"/>',flag='<path class="g" d="M30 14V3l8 3-8 3"/>';
-const P=[
-['','All problems','<circle class="b" cx="30" cy="32" r="5"/><circle cx="30" cy="32" r="14"/><circle class="g" cx="30" cy="32" r="24"/>'],
-['slice','Slice',flag+ball+'<path d="M29 50C20 34 24 18 52 12"/>'],
-['hook','Hook',flag+ball+'<path d="M31 50C40 34 36 18 8 12"/>'],
-['fat','Hitting it fat',flag+ball+'<path d="M12 60q7 7 13 0" stroke-width="4"/><path d="M31 50q2-9 5-13" stroke-dasharray="4 5"/>'],
-['topped','Topping it',flag+ball+'<path d="M30 50q3-7 0-11 -3-5 0-9 3-4 0-7" /><path class="g" d="M20 57h-8M48 57h-8"/>'],
-['timing','Poor timing','<path d="M18 58h24L35 14H25z"/><path d="M30 50L44 10"/><circle class="b" cx="41" cy="19" r="4"/>'],
-['inconsistent','Inconsistency',flag+ball+'<path d="M28 50C20 36 14 26 8 18M30 50V22M32 50c8-14 14-22 20-28"/>'],
-['putting-yips','Putting yips','<ellipse class="b" cx="30" cy="12" rx="8" ry="4"/>'+ball+'<path d="M30 50l-5-6 9-5-9-6 14-6 5-11"/>'],
-['chipping-yips','Chipping yips',ball+'<path d="M30 50l-4-5 8-3-6-5"/><path class="g" d="M32 34C36 16 46 16 50 28" stroke-dasharray="4 5"/><path class="g" d="M50 40V28l7 3-7 3"/>'],
-['shanks','Shanks',flag+ball+'<path d="M35 55C42 52 48 48 56 42M50 41l6 1-2 6"/>'],
-['bunkers','Bunkers','<path d="M6 50c4 12 44 12 48 0 -10-5-14 2-24 0s-16-4-24 0z"/><circle class="b" cx="26" cy="55" r="3.5"/><path d="M27 45C30 24 40 16 50 22" stroke-dasharray="4 5"/>']];
-const L=[['','Any length',0,1e9],['under-3','0–3 min',0,180],['3-to-6','3–6 min',180,360],['6-to-10','6–10 min',360,600],['over-10','Over 10 min',600,1e9]];
-// YouTube id, seconds, title, coach, credential as stated, problems
-const RAW=`a9KK8rYTbhA|123|Simple Solution to Cure a Slice|Robin Symes|PGA Professional|slice
-zW3rjdQ2rfg|179|CURE YOUR SLICE NOW|Robin Symes|PGA Professional|slice
-VD0_0nc2l2A|384|FIX YOUR SLICE|Chris Ryan|PGA Professional|slice
-ovsb8bnf3UI|407|GOLF - DRILL TO HELP STOP YOUR SLICE|Chris Ryan|PGA Professional|slice
-xG66WXfnCTg|498|5 Easy ways to STOP your Golf Slice (FOREVER)|Rick Shiels|PGA Professional|slice
-cBJBM2kDpvg|516|The Real Reason You're Slicing Golf Balls|Georgia Ball|PGA Professional|slice
-Ogx4YOjBmcI|596|How To Fix Your Golf Slice & Hook|Georgia Ball|PGA Professional|slice hook
-txG5LecJCr4|612|HOW TO FIX A GOLF SLICE|Rick Shiels|PGA Professional|slice
-yPH3skcNkeA|710|STOP Slicing The Golf Ball - Alignment Stick Drill|Kerrod Gray|PGA golf pro|slice
-HQhiO5W4fpc|112|Fixing a Hook and Hitting a Fade|Tim Johnson|PGA Professional|hook
-w2-a0Or-N7I|135|Simple Solution to Pushes & Hooks|Robin Symes|PGA Professional|hook
-aGr4F18d6Sc|416|GOLF - HOW TO STOP YOUR HOOK|Chris Ryan|PGA Professional|hook
-EndU64gWnAQ|676|5 SIMPLE WAYS TO FIX YOUR GOLF HOOK - GUARANTEED|Rick Shiels|PGA Professional|hook
-GJGLeg5XpcI|1063|You’ll NEVER Stop Hooking Your Irons If You Continue Doing This…|Harry|PGA Professional|hook
-2emhRXWoxhA|149|Stop hitting fat golf shots|John Jacobs|Golf Monthly Top 25 Coach|fat
-D18f1nkUnoY|176|Golf - What Causes A Fat Shot|Robin Symes|PGA Professional|fat
-O5rb_e7OQlc|184|PGA Personal Lesson: Stop Hitting It Fat (and Thin)|Marcus Hakkinen|PGA of Australia member|fat
--swaFiv0_6g|440|3KEYS TO STOP HITTING THE BALL FAT|Chris Ryan|PGA Professional|fat
-0Gi9PUG8GSM|584|Live Golf Lesson STOP HITTING FAT GOLF SHOTS|Mark Crossfield|PGA Professional|fat
-mSPkhgdCctI|47|How to Stop Topping the Golf Ball|Mark Wood|PGA Advanced Professional|topped
-d2dQMOb-kVk|66|How To Stop Topping The Ball With Lauren Blease|Lauren Blease|Assistant PGA Professional|topped
-nwZ7oKtrP9I|107|2020 Stop Topping the Golf Ball|Kelley Brooke|LPGA Class A instructor|topped
-5EjyhP1ADmI|142|How to Stop Topping the Golf Ball - Such a Simple Fix|Mark Wood|PGA Golf Coach|topped
-4Nk2poVxv2o|220|How To Stop Topping Golf Shots|Mark Crossfield|PGA Professional|topped
-a5X7mZLGJxY|303|Stop Topping and Slicing the Golf Ball|Piers Ward & Andy Proudman|PGA Professionals|topped slice
-FigRyz0kSdU|455|HOW TO STOP TOPPING THE GOLF BALL|Chris Ryan|PGA Professional|topped
-XetkVroKeJk|459|3KEYS TO STOP TOPPING THE BALL|Chris Ryan|PGA Professional|topped
-NHwQOAalCBU|636|How to Stop Topping Fairway Woods and Hybrids (2 Faults I Often See)|Andrew Rice|PGA Professional|topped
-zM2KYTxT8JY|51|Finding the Right Tempo in Your Golf Swing|Cathy Kim|PGA Coach|timing
-cNc_T8xEFts|60|Golf Swing Tempo and Timing|Adam Bazalgette|4-time SWF PGA Teacher of the Year|timing
-cbTkw2FKcgU|66|Rich Jones, PGA: Rhythm, Timing & Tempo Swing Drill|Rich Jones|PGA|timing
-ra5oa4kzHL4|130|Improve your swing speed with the "swoosh drill"|Piers Ward|PGA Professional|timing
-NcxtkSjR91E|158|Windmill Drill - Tempo, Timing, Weight Transfer and Dynamics|Robin Symes|PGA Professional|timing
-Sxy15sgl3ug|282|Regain your Tempo and Re Sync your Golf Swing-4 Ball Drill-Rob Krieger PGA Red Rock Golf Center|Rob Krieger|PGA|timing
-iJNmCYnycco|93|Golf Fault Fixer: Inconsistent ball-striking tips|Paul Foston|Golf Monthly Top 25 Coach|inconsistent
-wIcr-yxva40|249|How to Strike Your Irons Better - PGA Pro Golf Tips|Aaron Holtom|PGA Professional|inconsistent
-wVsmDAMh9dM|263|How to Hit Irons More Consistently (3 Tips)|Chris Ryan|PGA Professional|inconsistent
-fAplkhUqALI|325|This Backswing Drill Takes You from Amateur to Pro Ball Striking in 5 minutes|Kerrod Gray|PGA coach|inconsistent
-sMrhk_IvchY|495|GUARANTEED Compression On Every Swing - The REAL Reason You Can’t Compress the Ball|Kerrod Gray|PGA coach|inconsistent
-qfPBKNH2MDU|536|The EASIEST Way To Hit Irons Solid - Works For Every Golfer|Todd Kolb|PGA teaching professional|inconsistent
-qFW3KM5CT5E|542|The Hidden Shot Pattern In Every Golfer's Swing and How to FIX IT|Jeremy Dale|PGA pro|inconsistent
-znJXb2DTpDw|91|How to cure the putting yips by Rick Shiels PGA Golf Coach|Rick Shiels|PGA Golf Coach|putting-yips
-Q0rUY4sAyOM|305|How to Stop the Putting Yips Putting Mastery Series 3|Mark Gibson|Two-time Australian PGA Teacher of the Year|putting-yips
-yWomXqKP_GE|411|How To INSTANTLY Cure the Putting Yips|Todd Kolb|PGA teaching professional|putting-yips
-Rt9jUHm6sRo|38|30 Second Fix: Stop Chipping Yips|Mark Durland|Top 100 teacher|chipping-yips
-PlBbbMNr5RY|161|Chipping & Pitching Yip - The Cure|Robin Symes|PGA Professional|chipping-yips
-heQQgyBcnT0|210|CHIPPING YIPS: HOW TO FIX THEM|Ryan Metcalfe|PGA Professional|chipping-yips
-4AoVnOGo_YU|251|Chipping Yips- The Simplest Cure Yet.|Rod Marshall|PGA head golf professional|chipping-yips
-EGu7US874e8|415|Cure your chip yips, by CPGA Class 'A' Golf Coach Gord Burns|Gord Burns|CPGA Class A coach|chipping-yips
-JveEy5Y2Ls0|627|Drills to Fix Your Chipping “YIPS” - Golf Instruction - King Pro Golf Coaching|Zack King|PGA Teaching Professional|chipping-yips
-p4Td1o8P680|78|Stop Shanking the Golf Ball Now.wmv|Tyrus York|PGA Golf Professional|shanks
-wyKq6vnewI0|172|How to Stop SHANKING Irons (2 minute fix)|Kerrod Gray|PGA pro|shanks
-ySP4tV12Ce8|326|Golf Shank Causes|Brian Fitzgerald|Australian PGA Professional|shanks
--Ei4zXeiJjY|342|How To Stop Shanking the Golf Ball|Andy Proudman|PGA Professional|shanks
-wYmqBHzWkNA|430|THE SHANK! QUICK FIX|Chris Ryan|PGA Professional|shanks
-5ZJ5iiEkmfw|447|Cure the Shanks: How to Stop Shanking Golf Shots by Herman Williams, PGA|Herman Williams|PGA Teaching Pro|shanks
-SRVWhGQRmM8|595|Simple Way To Fix The Shank - 3 Main Causes|Kerrod Gray|PGA golf coach|shanks
-OTrXKvERCFc|114|How to play the hardest shot in golf|Gareth Johnston|PGA Professional|bunkers
-OXhO8qZ-mZA|168|The easiest way to hit different distance bunker shots by Craig Hocknull, PGA.|Craig Hocknull|PGA|bunkers
-RFt2ca48w64|171|PGA Personal Lessons: A guaranteed bunker shot saviour|Anthony Summers|PGA of Australia professional|bunkers
-niwLBsGXyUE|261|Bunker Shots Made Easy|Brian Fitzgerald|Australian PGA Professional|bunkers
-VPJWQh0O1qU|545|Bunker Shots Are So Much Easier When You Know This|Todd Kolb|PGA teaching professional|bunkers
-0f2dE_UDsjY|547|How to Hit Bunker Shots Made Easy|Todd Kolb|PGA teaching professional|bunkers`;
-const V=RAW.split('\n').map(r=>{const [id,s,t,c,k,p]=r.split('|');return{id,s:+s,t,c,k,p:p.split(' ')}}).sort((a,b)=>a.s-b.s);
-const LIVE=/(^|\.)golftipvideos\.com$/.test(location.hostname);
+const flag='<path class="g" d="M46 20V8l8 3-8 3"/>';
+const A=[
+['putting','Putting','<ellipse class="b" cx="42" cy="16" rx="9" ry="4.500"/><circle class="b" cx="14" cy="50" r="5"/><path d="M19 44C28 36 30 28 38 22" stroke-dasharray="4 6"/>','What’s wrong with the putting?',
+ [['lag','Lag putting & three-putts'],['short','Short putts'],['greens','Reading greens'],['drills','Stroke & putting drills'],['confidence','Confidence'],['yips','Yips']]],
+['chipping','Chipping & pitching',flag+'<circle class="b" cx="10" cy="52" r="5"/><path d="M13 44C18 18 36 12 46 30" stroke-dasharray="4 6"/><path d="M4 59h54"/>','What’s wrong around the green?',
+ [['basics','Chipping basics'],['duffs','Duffed & thinned chips'],['distance','Pitching & distance control'],['flop','High, soft shots'],['yips','Chipping yips']]],
+['bunkers','Bunkers','<path d="M4 46c4 14 52 14 56 0-10-6-16 2-28 0S14 40 4 46z"/><circle class="b" cx="28" cy="50" r="4"/><path d="M29 38C32 16 44 8 56 14" stroke-dasharray="4 6"/>','What kind of bunker trouble?',
+ [['greenside','Getting out, greenside'],['plugged','Plugged & buried'],['fairway','Fairway bunkers']]],
+['irons','Irons','<path d="M44 4L26 42"/><path d="M26 42c-8 0-16 4-18 12 10 4 20 0 24-10z"/><circle class="b" cx="46" cy="52" r="5"/>','What’s happening with the irons?',
+ [['strike','Solid striking'],['fat','Hitting it fat'],['topped','Topping it'],['shanks','Shanks']]],
+['woods','Woods & hybrids','<path d="M48 4L30 42"/><path d="M31 41c-10-4-23 0-23 9 0 6 9 6 24 5z"/><circle class="b" cx="46" cy="52" r="5"/>','What’s happening with the woods?',
+ [['fairway','Fairway woods'],['hybrids','Hybrids'],['topping','Topping them']]],
+['driver','Driver','<path d="M50 4L34 38"/><path d="M35 36C22 28 4 34 4 47c0 10 16 9 31 7z"/><circle class="b" cx="48" cy="42" r="5"/><path d="M48 48v12"/>','What’s the driver doing?',
+ [['slice','Slicing it'],['hook','Hooking it'],['straight','Hitting it straight'],['distance','More distance'],['popups','Pop-ups & skying']]],
+['swing','Full swing','<path d="M12 50A26 26 0 1 1 52 50"/><path d="M52 50l1-10M52 50l-10-1"/><path d="M32 34L18 18"/><circle class="b" cx="32" cy="34" r="4"/>','What’s wrong with the swing?',
+ [['slice','Slice'],['hook','Hook'],['overtop','Over the top'],['early','Early extension'],['weight','Weight shift & hips'],['timing','Timing & tempo'],['inconsistent','Inconsistency'],['setup','Grip, setup & aim']]],
+['course','On the course','<path d="M4 56C16 34 28 34 36 44S52 50 60 38"/><path d="M26 36V8l14 6-14 6"/>','What’s tricky out there?',
+ [['lies','Slopes, rough & awkward lies'],['nerves','Nerves & first tee']]]];
+const L=[['','Any length',-1,1e9],['under-3','0–3 min',-1,180],['3-to-6','3–6 min',180,360],['6-to-10','6–10 min',360,600],['over-10','Over 10 min',600,1e9]];
+const name={};for(const a of A)for(const t of a[4])name[a[0]+'/'+t[0]]=a[1]+' '+t[1];
+const V=LESSONS.split('\n').map(r=>{const [id,s,t,c,k,p]=r.split('|'),P=p.split(' ');return{id,s:+s,t,c,k,P,x:(t+' '+c+' '+P.map(z=>name[z]).join(' ')).toLowerCase().replace(/[-‘’']/g,' ')}});
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const len=(v,l)=>v.s<=l[3]&&(l[2]===0?true:v.s>l[2]);
-let prob='',ln='';
-const read=()=>{const h=location.hash.slice(1);const p=P.find(x=>x[0]&&(h===x[0]||h.startsWith(x[0]+'-')));prob=p?p[0]:'';const rest=p?h.slice(p[0].length+1):h;ln=L.some(x=>x[0]===rest)?rest:''};
-const save=()=>{const h=[prob,ln].filter(Boolean).join('-');try{history.replaceState(null,'','#'+h)}catch(e){location.hash=h}};
-$('probs').innerHTML=P.map(p=>`<button type="button" data-p="${p[0]}"><svg viewBox="0 0 60 64" aria-hidden="true">${p[2]}</svg>${p[1]}</button>`).join('');
+let area='',topic='',ln='',shown=24;
+const row=()=>A.find(a=>a[0]===area);
+const read=()=>{let h=location.hash.slice(1);area=topic=ln='';shown=24;
+ const a=A.find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(a){area=a[0];h=h.slice(a[0].length+1);const t=a[4].find(x=>h===x[0]||h.startsWith(x[0]+'-'));if(t){topic=t[0];h=h.slice(t[0].length+1)}}
+ if(L.some(x=>x[0]===h))ln=h};
+const save=()=>{shown=24;history.pushState(null,'','#'+[area,topic,ln].filter(Boolean).join('-'));draw()};
+const words=()=>$('q').value.toLowerCase().replace(/[-‘’']/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,''):w).map(w=>w==='3'?'three':w);
+const hit=(v,w)=>w.every(z=>v.x.includes(z)||(z==='three'&&/\b3\b/.test(v.x)));
+const fits=(v,l)=>v.s>l[2]&&v.s<=l[3];
+const inA=(v,a,t)=>v.P.some(p=>t?p===a+'/'+t:p.startsWith(a+'/'));
+const dur=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const card=v=>`<li><button type="button" class="card" data-id="${v.id}"><span class="pic"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg"><b>${dur(v.s)}</b></span><span class="txt"><strong>${esc(v.t)}</strong><small><em>${esc(v.c)}</em>${esc(v.k)}</small></span></button></li>`;
+const base=()=>{const w=words();return V.filter(v=>(!area||inA(v,area,topic))&&hit(v,w))};
+const result=()=>base().filter(v=>fits(v,L.find(l=>l[0]===ln))).sort((a,b)=>a.s-b.s);
+$('areas').innerHTML=A.map(a=>`<button type="button" data-k="${a[0]}"><svg viewBox="0 0 64 64" aria-hidden="true">${a[2]}</svg>${esc(a[1])}</button>`).join('');
 const draw=()=>{
- const inP=V.filter(v=>!prob||v.p.includes(prob)),l=L.find(x=>x[0]===ln),r=inP.filter(v=>len(v,l)),p=P.find(x=>x[0]===prob);
- for(const b of $('probs').children)b.setAttribute('aria-pressed',b.dataset.p===prob);
- $('lens').innerHTML=L.map(x=>`<button type="button" data-l="${x[0]}" aria-pressed="${x[0]===ln}">${x[1]}<span>${inP.filter(v=>len(v,x)).length}</span></button>`).join('');
- $('head').textContent=(p[1])+': '+r.length+(r.length===1?' lesson':' lessons');
- $('list').innerHTML=r.map(v=>{const d=Math.floor(v.s/60)+':'+String(v.s%60).padStart(2,'0');return`<li><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-id="${v.id}"><div class="shot${LIVE?' pic':''}"${LIVE?` style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"`:''}><b>${d}</b><i aria-hidden="true"></i></div><div class="txt"><h3>${esc(v.t)}</h3><p><b>${esc(v.c)}</b>${esc(v.k)}</p></div></a></li>`}).join('');
- $('none').hidden=!!r.length};
-$('probs').onclick=e=>{const b=e.target.closest('button');if(b){prob=b.dataset.p;save();draw()}};
-$('lens').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.l;ln=k;save();draw();$('lens').querySelector(`[data-l="${k}"]`).focus()}};
-$('any').onclick=()=>{ln='';save();draw()};
-if(LIVE){$('pre').hidden=true;$('list').onclick=e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();
- $('play').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&playsinline=1" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('dlg').showModal()}}
-$('shut').onclick=()=>$('dlg').close();$('dlg').onclose=()=>$('play').innerHTML='';
-addEventListener('hashchange',()=>{read();draw()});
-read();if(!location.hash)prob='slice';draw();
+ const a=row(),w=words(),B=base(),R=result();
+ for(const b of $('areas').children)b.setAttribute('aria-pressed',b.dataset.k===area);
+ $('step2').hidden=!a;
+ if(a){$('ask').textContent=a[3];$('topics').innerHTML=[['','All']].concat(a[4]).map(t=>`<button type="button" data-k="${t[0]}" aria-pressed="${t[0]===topic}">${esc(t[1])}<span>${V.filter(v=>inA(v,area,t[0])&&hit(v,w)).length}</span></button>`).join('')}
+ $('lens').innerHTML=L.map(l=>`<button type="button" data-k="${l[0]}" aria-pressed="${l[0]===ln}">${l[1]}<span>${B.filter(v=>fits(v,l)).length}</span></button>`).join('');
+ const T=a?(topic?a[4].find(t=>t[0]===topic)[1]:a[1]):(w.length?'Search':'All lessons');
+ $('head').textContent=T+': '+R.length+(R.length===1?' video':' videos');
+ $('list').innerHTML=R.slice(0,shown).map(card).join('');
+ $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;
+ $('any').textContent=ln?'Show every length':'Clear search'};
+const tap=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;f(b.dataset.k);save();document.querySelector(`#${id} [data-k="${b.dataset.k}"]`)?.focus({preventScroll:true})});
+tap('areas',k=>{area=area===k?'':k;topic=''});tap('topics',k=>{topic=k;if(innerWidth<760)setTimeout(()=>$('lens').parentNode.scrollIntoView({block:'start'}),0)});tap('lens',k=>ln=k);
+$('q').oninput=()=>{if(area){area=topic='';history.replaceState(null,'','#'+ln)}shown=24;draw()};
+$('more').onclick=()=>{shown+=24;draw()};
+$('any').onclick=()=>{if(ln)ln='';else $('q').value='';save()};
+addEventListener('hashchange',()=>{read();draw()});addEventListener('popstate',()=>{read();draw()});
+
+// Player: stays on the page, offers the next lesson at the end
+let api,player,cur,queue=[];const seen=new Set();
+const ready=()=>api||=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=no;document.head.append(s)});
+const pick=v=>{const near=x=>x.P.some(p=>v.P.includes(p))?2:x.P.some(p=>v.P.some(q=>q.split('/')[0]===p.split('/')[0]))?1:0;
+ const here=area&&topic?area+'/'+topic:'';
+ return V.filter(x=>x!==v&&!seen.has(x.id)&&near(x)).sort((a,b)=>(here?b.P.includes(here)-a.P.includes(here):0)||near(b)-near(a)||Math.abs(a.s-v.s)-Math.abs(b.s-v.s)).slice(0,3)};
+const stop=()=>{try{player?.destroy()}catch(e){}player=null;$('stage').innerHTML=''};
+const finish=msg=>{stop();const n=queue[0];$('stage').innerHTML=`<div id="end"><p>${msg}</p>${n?`<button type="button" class="go" data-id="${n.id}">Next: ${esc(n.c)}, ${dur(n.s)}</button>`:''}<button type="button" class="go" data-id="${cur.id}">Watch again</button></div>`};
+const play=async id=>{const v=cur=V.find(x=>x.id===id);seen.add(id);queue=pick(v);stop();
+ $('dt').textContent=v.c;$('hq').textContent='Did this help?';$('yes').hidden=false;$('no').hidden=!queue.length;$('next').innerHTML=queue.map(card).join('');
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+ try{await ready()}catch(e){api=null;return finish('The video player didn’t load. Check your connection.')}
+ if(cur!==v||!$('dlg').open)return;
+ $('stage').innerHTML='<div id="yt"></div>';
+ player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0&&cur===v)finish('Finished. Ready for another?')},onError:()=>{if(cur===v)finish('This video isn’t available any more.')}}})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)play(b.dataset.id)});
+$('yes').onclick=()=>{$('hq').textContent='Great. Now go and hit a few.';$('yes').hidden=true};
+$('no').onclick=()=>{if(queue[0])play(queue[0].id)};
+$('shut').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{cur=null;stop()});
+read();draw();
 }
 </script>
 </body>
