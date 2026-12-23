@@ -53,6 +53,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #stack .mini button[data-n=wrong][aria-pressed=false],#stack .mini button[data-n=club][aria-pressed=false]{opacity:.75}
 @media(min-width:760px){.strip{flex-wrap:wrap;overflow:visible}}
 
+#back{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:9px;min-height:48px;margin:18px 0 0;padding:0 20px 0 15px;border:3px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--gold);box-shadow:4px 4px 0 var(--gold);font-weight:700;view-transition-name:back}
+#back svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ask{font-size:clamp(27px,6.4vw,38px);margin:22px 0 16px}
 .boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 20px}
 .boxes button{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:12px;height:88px;margin-right:5px;padding:0 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink);text-align:left}
@@ -126,6 +128,8 @@ dialog::backdrop{background:#1a2e23dd}
 <input id="q" type="search" placeholder="Or search, like “three putts”" aria-label="Search lessons" autocomplete="off">
 </section>
 <div id="stack"></div>
+<button id="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Back</button>
+<div id="step"></div>
 <section id="results" hidden>
 <h2 class="ask" id="head" aria-live="polite"></h2>
 <div id="lens" class="strip" role="group" aria-label="Video length"></div>
@@ -231,8 +235,9 @@ const draw=()=>{
  $('home').hidden=!!cur;$('doors').hidden=search;
  $('doors').querySelectorAll('button').forEach(b=>{b.style.viewTransitionName=cur?'none':'n-'+b.dataset.n;b.style.viewTransitionClass='o'});
  let h=path.map(n=>strip(n.up?n.up.kids:ROOTS,n)).join('');
- if(cur&&cur.kids)h+=all?strip(cur.kids,null):`<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}${KEY?'<button type="button" class="add" data-sug="1"><span><b>Something else?</b><small>Suggest one for us to add</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`;
- $('stack').innerHTML=h;
+ if(cur&&cur.kids&&all)h+=strip(cur.kids,null);
+ const s=cur&&cur.kids&&!all?`<h2 class="ask">${esc(cur.q)}</h2><div class="boxes">${cur.kids.map(box).join('')}${KEY?'<button type="button" class="add" data-sug="1"><span><b>Something else?</b><small>Suggest one for us to add</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>':''}</div>${cur.id==='direction'?'<p class="note">Left and right are for right-handers. Left-handed? Swap them.</p>':''}${cur.up?`<button type="button" class="link" data-all="1">Or see all ${count(cur)}</button>`:''}`:'';
+ $('stack').innerHTML=h;$('step').innerHTML=s;$('back').hidden=!cur;
  $('stack').querySelectorAll('.strip').forEach(s=>{const b=s.querySelector('[aria-pressed=true]');if(b)s.scrollLeft=b.offsetLeft-s.offsetLeft-(s.clientWidth-b.offsetWidth)/2});
  $('results').hidden=!(leaf||search);if(leaf||search)list()};
 const list=()=>{const B=pool(),R=B.filter(v=>fits(v,L.find(l=>l[0]===ln))).sort((a,b)=>a.s-b.s);
@@ -256,6 +261,7 @@ $('sf').onsubmit=async e=>{e.preventDefault();const t=$('st').value.trim();if(!t
   if(!q.ok||!(await q.json()).success)throw 0;$('st').value='';$('sm').textContent='Thanks, we’ve got it.'}
  catch(x){$('sm').textContent='That didn’t send. Please try again in a minute.';$('sg').disabled=false}};
 $('logo').onclick=()=>to(null);
+$('back').onclick=()=>to(all?cur:cur.up);
 $('q').oninput=()=>{ln='';shown=18;draw()};
 $('more').onclick=()=>{shown+=18;list()};
 $('any').onclick=()=>{ln='';list()};
