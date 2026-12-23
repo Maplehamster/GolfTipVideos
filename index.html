@@ -101,13 +101,9 @@ dialog::backdrop{background:#1a2e23dd}
 @media(min-width:760px){.help p{flex:none;margin-right:6px}#next{grid-template-columns:repeat(3,1fr)}}
 
 /* Each screen slides in; Back slides the other way */
-main{view-transition-name:page}
-::view-transition-group(*){animation-duration:.3s}
-::view-transition-old(page){animation:out .22s ease-in both}
-::view-transition-new(page){animation:in .32s cubic-bezier(.2,.8,.2,1) .06s both}
-@keyframes out{to{opacity:0;transform:translateX(calc(var(--d,1)*-60px))}}
-@keyframes in{from{opacity:0;transform:translateX(calc(var(--d,1)*60px))}}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+main.go-in>*{animation:slide .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(calc(var(--d,1)*44px))}}
+@media (prefers-reduced-motion:reduce){main.go-in>*{animation:none}}
 </style>
 </head>
 <body>
@@ -234,8 +230,9 @@ const list=()=>{const B=pool(),R=B.filter(v=>fits(v,L.find(l=>l[0]===ln))).sort(
  $('list').innerHTML=R.slice(0,shown).map(card).join('');
  $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;$('any').hidden=!ln;$('miss').hidden=!KEY};
 const deep=()=>{let d=all?1:0;for(let n=cur;n;n=n.up)d++;return d};
-const move=f=>{const was=deep();const go=()=>{f();document.documentElement.style.setProperty('--d',deep()<was?-1:1);draw();scrollTo(0,0)};
- if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{})}else go()};
+const page=document.querySelector('main');
+const move=f=>{const was=deep();f();document.documentElement.style.setProperty('--d',deep()<was?-1:1);page.classList.remove('go-in');draw();scrollTo(0,0);void page.offsetWidth;page.classList.add('go-in')};
+page.addEventListener('animationend',e=>{if(e.target.parentNode===page)page.classList.remove('go-in')});
 const to=(n,a)=>move(()=>{cur=n;all=!!a;ln='';shown=18;$('q').value='';history.pushState(null,'',url())});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){const n=N[b.dataset.n];if(n!==cur||all)to(n)}
