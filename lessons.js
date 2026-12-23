@@ -310,4 +310,82 @@ gpTiHA_JbBk|837|Golf Swing Thoughts that BRUTALLY Improve Golf Swing Game|Peter 
 kmGJ8hJOla0|76|Golf Tip: Teach Yourself|Mark Burke|PGA of Canada pro|course/freeze
 vvug43JL5sU|545|CREATE THE BEST PRE-SHOT ROUTINE|Steve Furlonger|PGA Teaching Professional|course/freeze
 rcHJqrxz1Rg|89|SCGA Swing Tip: Brandon Richardson, PGA - Intentional Pre-Shot Routine|Brandon Richardson|PGA Professional|course/freeze
-dMHxrHOfcR0|291|Best Golf Pre-Shot Routine - Titleist Tips|Dr Mo Pickens|Titleist staff member|course/freeze`;
+dMHxrHOfcR0|291|Best Golf Pre-Shot Routine - Titleist Tips|Dr Mo Pickens|Titleist staff member|course/freeze
+EB4kLpgDN58|484|This is How to Stop Hooking Driver|Todd Kolb|PGA teaching professional|driver/hook
+0aGWUJbNlG4|244|How to stop hooking the ball with driver|Dan Whittaker|Golf coach|driver/hook
+zCVNfT3rOQ4|567|BLOCKS AND HOOKS DRIVER FIX|Mark Crossfield|PGA Professional|driver/hook
+g-SkEM6iFyc|57|Stop the Hook with Your Driver - Part 2|David Milne|Golf University coach|driver/hook
+u0THUt_Cqp8|99|How to play the fairway bunker shot|Paul Foston|Golf Monthly Top 25 Coach|bunkers/fairway
+kgbfrIYS1gc|148|Golf Tips: fairway wood long bunker shot|Gary Alliss|Golf Monthly Top 25 Coach|bunkers/fairway
+VFClqyK3ccM|389|3 Keys To Great Fairway Bunker Shots in Golf|Adam Bazalgette|4-time SWF PGA Teacher of the Year|bunkers/fairway
+lNtX-DAdxDo|124|How do I Play the Fairway Bunker Shots|Mark Wood|PGA Golf Coach|bunkers/fairway
+iJpbCP61bf8|149|Golf Tips: How to hit a proper Fairway Bunker shot|Brodie Carle|Lead instructor|bunkers/fairway
+OEe5CDSQYqw|113|How to hit fairway bunker shots|Chase Vande Zande||bunkers/fairway
+deY2rotjICI|961|I show Dad EASIEST way to get out of ANY Bunker - LIVE GOLF LESSON|Danny Maude|PGA Professional|bunkers/greenside bunkers/out
+icE14HHJ5qI|358|Golf Psychology: Three Mental Strategies for Going Low|Dr Patrick Cohn|Golf mental coach|course/backnine
+yJADIt9ueoE|1083|Bounce Back Like a Pro: PGA Coach's Top Tips for Recovering Your Game|Stuart|PGA coach|course/badhole course/backnine
+e6_n4KioZ3w|62|Mental Game Drill: Stop Overcorrecting After Bad Shots|Gavin Parker|PGA pro|course/badhole
+TdCfpMRiA1c|307|How To Control Your Emotions And Handle Negative Thoughts On The Golf Course|Brian Fitzgerald|Australian PGA Professional|course/temper course/badhole
+4n_a3KANSNQ|208|HOW TO KEEP CALM ON THE GOLF COURSE|Me and My Golf|PGA Professionals|course/temper course/badhole
+lzWE1_ILAC4|59|Golf Mental Toughness: Practice Emotional Mastery|Jeff Ritter||course/temper
+VgHjN9-aid0|126|No more angry golf!! 3 keys to unlock your thinking and enjoy golf more!|Rod Dandy||course/temper
+qFEBVEUh40Y|123|Bunker Shot Distance Control Made Easy|Christie Quinn|LPGA Teaching Professional|bunkers/greenside bunkers/far
+rts8G_CE2LA|296|Golf Bunker Distance Control|Dan Lockhart|Class A PGA teaching professional|bunkers/greenside bunkers/far
+DnjMqJyDzDo|85|There are four ways to control the distance in a bunker shot.|Larry Rinker|Former PGA Tour player|bunkers/greenside bunkers/far
+KbTQm5iW4kQ|173|Golf Tips : How To Hit Long And Short Greenside Bunker Shots|John Richardson||bunkers/greenside bunkers/far
+ieOVyUIbTgE|88|Control Distance on Bunker Shots|Scott Mahlberg||bunkers/greenside bunkers/far
+2aQkv_CLOHM|46|Golf Shots - How to Hit a Short Bunker Shot with Distance Control|David Armitage||bunkers/greenside bunkers/far
+QFYarzm3rBA|257|Bunker Distance Control - EASY GREENSIDE BUNKER SHOTS|Chris Jenkins|PGA|bunkers/greenside bunkers/far
+A4CvOH1BQTA|60|How to use the BOUNCE on your Sand Wedge|Andrew Cullen|PGA Professional|bunkers/greenside
+Dt7oELV2Ux0|612|Stop Topping Your Fairway Woods - Easy Golf Lesson|Georgia Ball|PGA Professional|woods/topping
+d1VvudiWloI|623|Why You Top Your Fairway Woods (and the 10-second Fix)|Georgia Ball|PGA Professional|woods/topping
+cNIFlBMLwbM|462|Stop Topping Your Woods - Crush Your 3 Wood From The Fairway|Kerrod Gray|PGA pro|woods/topping
+rqcltJwvozI|581|Why You Keep Topping Fairway Woods (It's Not What You Think)|Danny Maude|PGA Professional|woods/topping
+2s6vP8CUcJU|315|This is how you STOP TOPPING Hybrids and Fairway Woods! *Really this easy!|Alex Elliott|PGA Professional|woods/topping
+YyJGTWEA9aw|366|SIMPLE Drill to STOP TOPPING FAIRWAY WOODS|Andy Carter||woods/topping
+PMIUKDCVBfo|405|STOP TOPPING YOUR FAIRWAY WOODS|Ali Taylor||woods/topping
+u4OywM6J29U|142|STOP TOPPING YOUR FAIRWAY WOODS! - Learn to hit your woods off the ground|James Oh||woods/topping
+Gq_SHjp9Z0Y|799|How to Correctly Find your Club Yardages - VLOG - Golf club gapping session DJ Lantz #clubtesting|DJ Lantz||irons/gaps
+S3JtrYJni3w|63|SCGA Swing Tip: Maiya Puterbaugh, PGA - Two Tips for Focused Putting|Maiya Puterbaugh|PGA Professional|putting/confidence
+X2Y6DyGFdGU|119|Build A Confident Putting Stroke - GolfPass|Martin Hall|Golf Channel instructor|putting/confidence
+QyEQwmV2uas|174|Stop Missing Putts! Putting Arc Drills to Improve Your Stroke - PGA Coach Mike Midgette|Mike Midgette|PGA Professional|putting/drills putting/confidence
+UCw0SxD4iF0|68|The 4 "P's" to Putt Better - Golf Tips|Warren Bottke|PGA Professional|putting/drills
+pTbuHQxJmDA|196|Fault Fixer - #5 Get Rid Of The Yips|Barney Puttick|Golf Monthly Top 25 Coach|putting/yips
+WYlFWQPopw4|358|5 Putting Grips To Cure Your Yips|Mel Sole||putting/yips
+s7HfaY-_Juo|246|Nelly Korda on the secret to left-hand low putting - Pros Teaching Joes|Nelly Korda|Tour professional|putting/yips
+_yQuYitzQq0|271|Lou Guzzi: How Left Hand Low Can Help Your Putting Game - GOLF.com|Lou Guzzi|Top 100 teacher|putting/yips
+cEV7NW9dAJo|443|Fix your chipping and putting yips|Jared Danford||putting/yips chipping/yips
+ozZ6t4jygEQ|608|FIX Your Hook and Slice in 5 Minutes!|Dr Noel|Golf coach|swing/twoway
+zzY2AoJ_RQM|408|GREAT CLUBFACE CONTROL DRILL|Chris Ryan|PGA Professional|swing/twoway
+ufS_-B6hkCI|366|HOW TO CONTROL THE CLUBFACE THROUGH SKILL|Chris Ryan|PGA Professional|swing/twoway
+HP0sNuX1ohQ|155|This Two-Ball Drill Will Transform Your Contact and Accuracy - Kevin Stull, PGA|Kevin Stull|PGA|swing/twoway
+EBGUkdzRmio|131|Improve Your Impact - 2 Tees Drill|Robin Symes|PGA Professional|irons/toe
+kTuAP2EKyZ4|69|First Tee Jitters|Dr Stephen Ginsberg|Sport psychologist|course/nerves
+01BC9Kk9S_Q|453|How to Cope With First Tee Nerves! - Nick Faldo Golf Tips - Instruction - Golfing World|Nick Faldo|Six-time major champion|course/nerves
+Tprlui4Pz2Q|30|Nervy golf shot? Calm the anxiety with an easy trick. - #golftips #golflesson|Brian Mogg|Golf teacher|course/nerves
+uXpKEpWC_LQ|558|Golf Performance Coaching. First Tee Nerves with Chloe Oldfield.|Chloe Oldfield|Sport psychology consultant|course/nerves
+008F8ubi5oU|202|Practice Like You Play|Jonathan Mielke|PGA Director of Instruction|course/range
+QjC8vJz3Y54|1994|PGA Tour Instructor, Justin Parsons, How take your range swing changes onto the course!|Travis Fulton & Justin Parsons|PGA Tour instructor|course/range
+gvTyfQPFp5A|498|BEST EVER GOLF PRACTICE STRATEGY - PRACTICE TO WIN! video 1|Van Phillips||course/range
+P4Sd4SPJ964|159|SPIN AND STOP YOUR CHIP SHOTS|Pete Finch||chipping/spin
+xkF3I3jkfCs|87|Rory McIlroy How to Hit a One-Hop Stop Chip - TaylorMade Golf|Rory McIlroy|Tour professional|chipping/spin
+N9Xpo1RJ5Rc|182|How To Hit Low Spinning Wedge Shots - GolfPass|Devan Bonebrake||chipping/spin
+9UxzRRWEUeA|144|How to Hit the Low Spinner - Titleist Tips|James Sieckmann|Titleist staff member|chipping/spin
+f2AXh1v0LLU|90|Quick Tip To Spin Your Wedges|Robin Symes|PGA Professional|chipping/spin
+CsKxUIKDdWE|258|HOW TO GET BACKSPIN ON CHIP SHOTS|Danny Maude|PGA Professional|chipping/spin
+2O_1cKSZxD4|526|SIMPLE GOLF TIPS - HIT THE BALL THEN THE TURF|Rick Shiels|PGA Professional|irons/fat irons/strike
+La_RJYi1V04|661|How to Hit the Ball Then the Turf with Your Irons - Amazing Drill|Danny Maude|PGA Professional|irons/fat irons/strike
+rbID2C3C2zY|690|How To Hit the Ball Then The Turf With Your Irons - Magic Drill|Danny Maude|PGA Professional|irons/fat irons/strike
+V9u6eGoIb68|280|Flush the Golf Ball with Tour Level Low Point Control (Simple Golf Tips)|Coach Lockey|PGA Golf Professional|irons/fat irons/strike
+gflOK1iJm5c|528|The Arm Move You Need To Strike Ball Then Turf|Me and My Golf|PGA Professionals|irons/fat
+oNbn_tjAXeg|255|Stop Hitting Your Golf Shots Too High|Mark Crossfield|PGA Professional|irons/high
+6VVOJLUufe0|590|HOW TO HIT CHIP SHOTS AROUND THE GREEN - EASY TECHNIQUE|Danny Maude|PGA Professional|chipping/duff
+W9CYGYo2byU|710|CHIPPING around the green is MUCH EASIER with this Short Game Technique|Danny Maude|PGA Professional|chipping/duff chipping/thin
+Dpotcz9GBIg|555|This SHORT GAME TECHNIQUE could change Your Chipping Forever - A Danny Maude Game Changer 4K|Danny Maude|PGA Professional|chipping/duff chipping/thin
+juoDc0bmF0E|914|If You Fat or Thin Chip Shots You Need To Watch This - Live Golf Lesson|Danny Maude|PGA Professional|chipping/duff chipping/thin
+ELgdsj1HRnI|1273|SHORT GAME MASTERCLASS YOU NEED - These Golf Chipping Tips WILL HELP|James Ridyard|Tour coach|chipping/basics
+TNSsIhza25o|688|Before Chipping Onto The Green Do This Simple Drill|Danny Maude|PGA Professional|chipping/basics
+ok9PTHWYN1M|344|Your SWING TEMPO Is Probably DEAD WRONG!|Kerrod Gray & Tyrone Renggli|PGA pro|swing/timing
+MDLQLrnawAQ|185|Slow Down to Swing Better - Patience in the Golf Swing Transition|Brian Hughes|PGA Master Professional|swing/timing
+sjsTopnAVns|621|Create Effortless Power By Slowing Down Your Golf Swing|Katrina Howard & Eric Cogorno|PGA and LPGA professional|swing/timing
+oAvFOPzbcx0|396|How to stop pulling the ball left with iron shots|Peter Knight||swing/pull`;
