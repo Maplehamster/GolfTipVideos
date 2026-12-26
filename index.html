@@ -131,7 +131,7 @@ main.go-in>*{animation:slide .28s cubic-bezier(.2,.8,.2,1)}
 </main>
 <footer><div class="in">
 <p>Coaches’ credentials are as given in each video’s own title or listing. Where none is shown, we only have the name.</p>
-<p>Privacy: this site has no accounts, cookies or tracking of its own. Videos are hosted and played by YouTube and belong to their creators; playing one is covered by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.<span id="priv"></span></p>
+<p>Privacy: <span id="track">this site has no accounts, cookies or tracking of its own.</span> Videos are hosted and played by YouTube and belong to their creators; playing one is covered by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube terms</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.<span id="priv"></span></p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><span id="dt"></span><button id="shut" type="button">Close</button></div>
@@ -153,6 +153,8 @@ main.go-in>*{animation:slide .28s cubic-bezier(.2,.8,.2,1)}
 {
 // Web3Forms access key (public by design). Suggestions stay hidden until it is filled in.
 const KEY='';
+// GoatCounter site name. Counting stays off until it is filled in.
+const COUNT='';
 // The drill-down. [key, title, subtitle, question for the next layer, children] or [key, title, tags]
 const mental=[['nerves','First-tee nerves','course/nerves'],['spiral','One bad hole becomes two','course/badhole'],['temper','I lose my temper','course/temper'],['freeze','I freeze or overthink it','course/freeze'],['range','Good on the range, not the course','course/range'],['decisions','Penalties and bad decisions','course/strategy'],['back','I fall apart on the back nine','course/backnine']];
 const TREE=[
@@ -230,10 +232,20 @@ const list=()=>{const B=pool(),R=B.filter(v=>fits(v,L.find(l=>l[0]===ln))).sort(
  $('list').innerHTML=R.slice(0,shown).map(card).join('');
  $('more').hidden=R.length<=shown;$('none').hidden=!!R.length;$('any').hidden=!ln;$('miss').hidden=!KEY};
 const deep=()=>{let d=all?1:0;for(let n=cur;n;n=n.up)d++;return d};
+// Visits are counted once per page load; boxes and videos are counted as named events. Search text is never sent.
+const counting=COUNT&&/(^|\.)golftipvideos\.com$/.test(location.hostname)&&!/[?&]check=/.test(location.search);
+let waiting=[];
+const tally=o=>{if(!counting)return;if(waiting)waiting.push(o);else try{window.goatcounter.count(o)}catch(e){}};
+const event=(name,title)=>tally({path:name.replace(/^\//,''),title:title||name,event:true});
+if(COUNT)$('track').textContent='we count visits and which boxes and videos get used, with GoatCounter. It sets no cookies, and this site has no accounts.';
+if(counting){window.goatcounter={no_onload:true};tally({path:'/',title:'Golf tip videos'});
+ const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+COUNT+'.goatcounter.com/count';
+ s.onload=()=>{const w=waiting;waiting=null;w.forEach(tally)};document.head.append(s)}
+const trail=n=>{const p=[];for(;n;n=n.up)p.unshift(n.t);return p.join(' › ')};
 const page=document.querySelector('main');
 const move=f=>{const was=deep();f();document.documentElement.style.setProperty('--d',deep()<was?-1:1);page.classList.remove('go-in');draw();scrollTo(0,0);void page.offsetWidth;page.classList.add('go-in')};
 page.addEventListener('animationend',e=>{if(e.target.parentNode===page)page.classList.remove('go-in')});
-const to=(n,a)=>move(()=>{cur=n;all=!!a;ln='';shown=18;$('q').value='';history.pushState(null,'',url())});
+const to=(n,a)=>{if(n&&(a||n!==cur&&n.up===cur))event('Box: '+trail(n)+(a?' (see all)':''));move(()=>{cur=n;all=!!a;ln='';shown=18;$('q').value='';history.pushState(null,'',url())})};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){const n=N[b.dataset.n];if(n!==cur||all)to(n)}
  else if(b.dataset.all)to(cur,true)
@@ -260,15 +272,15 @@ const pick=v=>{const near=x=>x.P.some(p=>v.P.includes(p))?2:x.P.some(p=>v.P.some
  return V.filter(x=>x!==v&&!seen.has(x.id)&&near(x)).sort((a,b)=>at(b)-at(a)||near(b)-near(a)||Math.abs(a.s-v.s)-Math.abs(b.s-v.s)).slice(0,3)};
 const stop=()=>{try{player?.destroy()}catch(e){}player=null;$('stage').innerHTML=''};
 const finish=msg=>{stop();const n=queue[0];$('stage').innerHTML=`<div id="end"><p>${msg}</p>${n?`<button type="button" class="go" data-id="${n.id}">Next: ${esc(n.c)}, ${dur(n.s)}</button>`:''}<button type="button" class="go alt" data-id="${now.id}">Watch again</button></div>`};
-const play=async id=>{const v=now=V.find(x=>x.id===id);seen.add(id);queue=pick(v);stop();
+const play=async id=>{const v=now=V.find(x=>x.id===id);seen.add(id);queue=pick(v);stop();event('Video: '+id,v.c+': '+v.t);
  $('dt').textContent=v.c;$('hq').textContent='Did this help?';$('yes').hidden=false;$('no').hidden=!queue.length;$('next').innerHTML=queue.map(card).join('');
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
  try{await ready()}catch(e){api=null;return finish('The player didn’t load. Check your connection.')}
  if(now!==v||!$('dlg').open)return;
  $('stage').innerHTML='<div id="yt"></div>';
- player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0&&now===v)finish('Ready for another?')},onError:()=>{if(now===v)finish('This video isn’t available any more.')}}})};
-$('yes').onclick=()=>{$('hq').textContent='Great. Now go and hit a few.';$('yes').hidden=true};
-$('no').onclick=()=>{if(queue[0])play(queue[0].id)};
+ player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0&&now===v)finish('Ready for another?')},onError:()=>{event('Broken video: '+id,v.c+': '+v.t);if(now===v)finish('This video isn’t available any more.')}}})};
+$('yes').onclick=()=>{if(now)event('Helped: '+now.id,now.c+': '+now.t);$('hq').textContent='Great. Now go and hit a few.';$('yes').hidden=true};
+$('no').onclick=()=>{if(now)event('Did not help: '+now.id,now.c+': '+now.t);if(queue[0])play(queue[0].id)};
 $('shut').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('close',()=>{now=null;stop()});
 if(KEY)$('priv').textContent=' Suggestions you send are delivered to us by Web3Forms, which keeps a copy.';
